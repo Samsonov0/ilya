@@ -5533,17 +5533,17 @@ html:has(#rd dialog[open]){overflow:hidden}
 #rd :is(a,button,summary,input,textarea):focus-visible{outline:2px solid var(--a);outline-offset:2px}
 #rd .primary{color:white;background:var(--a);padding:13px 20px;min-height:49px;white-space:nowrap}
 #rd .primary[aria-disabled=true]{opacity:.55;cursor:default}
-#rd .primary>span:last-child{font-size:20px;line-height:1}
+
 #rd .dock{display:flex;align-items:center;justify-content:center;position:fixed;top:0;left:0;right:0;z-index:999998;box-shadow:0 1px 0 var(--line);height:66px;gap:10px;background:var(--bg);white-space:nowrap}
-#rd .dock:not(.mini):before{content:"Сайт-резюме для любой профессии";font-size:15px;margin-right:8px;font-weight:600;letter-spacing:-.02em}
+
 #rd .dock .swap{color:var(--a)}
 #rd .dock .primary{min-height:44px}
-@media(max-width:880px){#rd .dock:not(.mini):before{display:none}}
+
 #rd .dock .swap{font-size:14px}
-#rd .start i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.8}
+
 #rd .fold{padding:0;min-width:37px;color:var(--muted)}
 #rd .dock.mini{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:auto;right:10px;height:auto;padding:2px;box-shadow:0 6px 25px #10142a24;border:1px solid var(--line);border-radius:var(--r)}
-#rd .mini :is(.swap,.start){display:none}
+#rd .mini :is(.swap,.start,.author){display:none}
 #rd .mini .fold{padding:0 12px;color:var(--a)}
 #rd .mini svg{transform:rotate(180deg)}
 #rd .mini .fold:before{content:attr(data-caption);font-size:14px}
@@ -5608,13 +5608,13 @@ html:has(#rd dialog[open]){overflow:hidden}
 #rd .compare{display:flex;justify-content:center;gap:5px;margin:12px auto 4px}
 #rd .compare button{font-size:14px;min-height:38px;color:var(--muted)}
 #rd .compare button[aria-pressed=true]{background:var(--tint);color:var(--a)}
-#rd :is(small,.hint,.wishes p){font-size:13px;color:var(--muted);line-height:1.35}
+#rd :is(small,.hint){font-size:13px;color:var(--muted);line-height:1.35}
 #rd .hint{text-align:center;max-width:36ch;margin:auto;text-wrap:balance}
 #rd .fields{display:grid;gap:15px;min-width:0}
 #rd :is(label,legend,summary){font-size:14px;font-weight:600;padding:0}
 #rd label span{font-weight:400;color:var(--muted)}
 #rd :is(input:not([type=checkbox]),textarea){background:var(--bg);font:16px/1.35 var(--font);color:var(--ink);width:100%;margin-top:6px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;display:block;min-width:0}
-#rd textarea{resize:vertical;min-height:57px}
+
 #rd .choices,#rd .colors{display:flex;flex-wrap:wrap;gap:6px}
 #rd .choices{margin-top:7px}
 #rd .choices button,#rd .colors button{font-weight:500;font-size:13px;border:1px solid var(--line);border-radius:12px;min-height:38px;padding:8px 10px;gap:6px}
@@ -5626,11 +5626,11 @@ html:has(#rd dialog[open]){overflow:hidden}
 #rd summary::-webkit-details-marker{display:none}
 #rd summary:after{content:"+";font:22px/1 var(--font);color:var(--a)}
 #rd details[open] summary:after{content:"−"}
-#rd .features{display:grid;gap:2px;padding:6px 0 10px}
-#rd .features label{display:flex;gap:9px;align-items:center;cursor:pointer;font-weight:450;padding-block:6px}
+
+
 #rd input[type=checkbox]{accent-color:var(--a);width:18px;height:18px;margin:0}
 #rd footer{display:block;padding-block:16px;border-top:1px solid var(--line);text-align:center}
-#rd .send{display:flex;justify-content:center;gap:25px}
+
 #rd footer small{display:block;margin-top:7px}
 #rd .inclusions{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;margin:24px 0;padding:21px 0;border-block:1px solid var(--line)}
 #rd h3{font-size:28px}
@@ -5659,7 +5659,7 @@ html:has(#rd dialog[open]){overflow:hidden}
  #rd .end{display:grid;gap:22px;padding-top:42px}
  #rd .endActions{min-width:0}
  #rd .end p{font-size:15px}
- #rd .wide{display:none}
+
  #rd .dock{gap:4px;height:57px;padding:4px;justify-content:space-evenly}
  #rd .dock .swap{font-size:13px;white-space:normal;line-height:1.15;padding:6px 7px;gap:7px;text-align:left}
  #rd .dock .swap span{width:56px}
@@ -5683,9 +5683,9 @@ html:has(#rd dialog[open]){overflow:hidden}
  #rd .hint{display:none}
  #rd .fields{gap:12px}
  #rd footer{padding:11px 14px calc(11px + env(safe-area-inset-bottom,0px))}
- #rd .send{gap:12px;justify-content:space-evenly}
- #rd .send .primary{padding:10px 15px;font-size:15px;min-height:46px}
- #rd .send .textLink{max-width:100px;font-size:13px}
+
+
+
  #rd footer small{font-size:12px;margin:5px auto 0;text-wrap:balance}
  #rd .inclusions{grid-template-columns:1fr;gap:12px}
  #rd .qrWrap{padding:9px}
@@ -5696,7 +5696,7 @@ html:has(#rd dialog[open]){overflow:hidden}
  #rd .dock .primary{padding-inline:10px;font-size:13px}
  #rd :is(header,nav,footer,[data-pane]){padding-inline:12px}
  #rd nav button{font-size:13px}
- #rd .send .primary{font-size:14px;padding-inline:10px}
+
  #rd header h2{font-size:22px}
  #rd .samplelinks{font-size:11px}
 }
@@ -5717,42 +5717,6 @@ html:has(#rd dialog[open]){overflow:hidden}
 }
 @media print{#rd{display:none!important}html:has(#rd dialog[open]){overflow:visible}}
 
-#rd .dock .start b{font:inherit}
-#rd .dock .start>span:first-child{font-size:inherit}
-#rd .terms{display:grid;grid-template-columns:175px 1fr;gap:12px 20px;margin:20px 0;padding:20px;background:var(--tint);border-radius:16px}
-#rd dt{color:var(--a);font-weight:650}
-#rd dd{margin:0}
-#rd .policy{display:block;color:var(--muted);font-size:13px;font-weight:500;min-height:28px;padding:3px 4px;margin:0 auto 6px;line-height:1.35}
-#rd footer:has(.policy:not([hidden])){padding-top:5px}
-#rd .refLink,#rd #rd-copyref{border:1px solid var(--a);color:var(--a);font-weight:600}
-#rd .benefit{margin:14px 28px 0;padding:9px 16px;display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:14px;border-radius:12px;background:var(--tint);color:var(--a)}
-#rd .benefit button{margin-left:auto;min-height:28px;padding-block:4px;font-size:13px}
-#rd .ticket{display:grid;grid-template-columns:1fr 1fr;position:relative;background:var(--tint);border-radius:18px;text-align:center;overflow:hidden}
-#rd .ticket:before,#rd .ticket:after{content:"";position:absolute;background:var(--bg);left:50%;width:26px;height:26px;border-radius:50%;transform:translateX(-50%);top:-13px}
-#rd .ticket:after{top:auto;bottom:-13px}
-#rd .ticket div{display:grid;align-content:start;gap:7px;padding:25px 14px}
-#rd .ticket div+div{border-left:2px dashed var(--bg)}
-#rd .ticket strong{font:var(--heading);font-size:clamp(30px,5vw,54px);color:var(--a);letter-spacing:-.05em}
-#rd .refGrid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:24px}
-#rd .refGrid ol{padding-left:22px;margin:15px 0 0}
-#rd .refGrid li{margin-bottom:12px;padding-left:4px}
-#rd .refGrid li::marker{font-weight:bold;color:var(--a)}
-#rd .refControls{display:grid;align-content:start;min-width:0;gap:12px}
-#rd #rd-own{color:var(--a);font:700 19px/1.2 monospace;letter-spacing:.08em}
-#rd #rd-invite{font-size:14px}
-@media(max-width:720px){
- #rd nav{gap:4px}
- #rd nav button{font-size:clamp(12px,3.55vw,14px)}
- #rd .terms,#rd .refGrid{grid-template-columns:1fr;gap:4px}
- #rd .terms{padding:16px}
- #rd .terms dt:not(:first-child){margin-top:9px}
- #rd .benefit{margin:12px 14px 0;gap:3px 8px;padding:9px 12px;font-size:13px}
- #rd .benefit strong{width:100%}
- #rd .policy{font-size:12px;margin-bottom:3px}
- #rd .ticket div{padding:18px 8px;font-size:13px}
- #rd .refGrid{margin-top:16px}
- #rd .refControls .primary{padding-inline:10px;font-size:14px}
-}
 @media print{.sitelegal,.doclink,[data-metrics-prompt]{display:none!important}}
 #rd .doclink,.sitelegal a,a.doclink{color:inherit;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:3px;font-size:13px;font-weight:500;line-height:1.5}
 #rd .doclink{display:inline;min-height:0;border-radius:0;color:var(--a);padding:0}
@@ -5778,34 +5742,54 @@ html:has(#rd dialog[open]){overflow:hidden}
  #rd [data-permit]{flex:1;padding-inline:5px}
  #rd .paperlinks,.sitelegal{gap:8px 14px}
 }
+
+#rd .author{color:var(--a);font-size:14px}
+#rd .endActions .author{border:1px solid var(--line);background:var(--bg)}
+#rd .features{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#rd .features button{font-size:13px;font-weight:500;min-height:38px;border:1px solid var(--line);border-radius:12px;padding:8px 11px}
+#rd .features [aria-pressed=true]{color:var(--a);border-color:var(--a);background:var(--tint)}
+#rd .send{display:flex;align-items:center;justify-content:center;gap:16px}
+#rd .send .author{background:var(--tint);padding-inline:19px}
+#rd .byline{font-size:13px;color:var(--muted)}
+#rd .legacy b{font:600 13px monospace}
+@media(max-width:720px){
+ #rd .dock .author{font-size:13px;max-width:94px;padding:5px 6px;text-align:center;white-space:normal}
+ #rd .dock .start{font-size:13px;padding:8px 10px;white-space:normal}
+ #rd .dock .swap{padding:5px 4px;gap:3px}
+ #rd .send{gap:9px}
+ #rd .send .author{font-size:13px;padding-inline:12px}
+ #rd .byline{font-size:12px;max-width:108px}
+ #rd nav button{font-size:clamp(12px,3.8vw,14px)}
+}
+@media(max-width:365px){#rd .dock .author{max-width:82px;font-size:12px}#rd .dock .start{padding:6px;font-size:12px}#rd .dock{gap:2px}}
 </style>
 <template id="rd-template">
 <div id="rd" class="ilya" lang="ru">
- <aside class="dock" aria-label="Заказать сайт-резюме">
+ <aside class="dock" aria-label="Интерактивное резюме">
   <a class="swap" href="https://samsonov0.github.io/daria/#demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4l4 4m-4-4 4-4"/></svg><span>Другой пример</span></a>
-  <button class="primary start" data-view="make"><span>Хочу такое<span class="wide"> резюме</span></span><i></i><b data-price>2 490 ₽</b></button>
+  <button class="primary start" data-view="make">Примерить дизайн</button>
+  <a class="author" href="https://t.me/samsonov_ilya" target="_blank" rel="noopener noreferrer">Связаться с автором</a>
   <button class="fold" aria-label="Свернуть панель" aria-expanded="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
  </aside>
  <section class="end">
-  <div><h2>Как будет выглядеть<br>ваше резюме?</h2>
-  <p>Примерьте дизайн на себя или соберите бесплатную QR-визитку для знакомства.</p></div>
+  <div><h2>Примерьте дизайн<br>резюме</h2>
+  <p>Сравните первый экран сайта с обычным документом или создайте QR-визитку со своими контактами.</p></div>
   <div class="endActions"><button class="primary" data-view="make">Примерить дизайн <span>↗</span></button>
   <button data-view="qr">Сделать QR-визитку</button>
-  <button class="refLink" data-view="invite">Пригласить друга · 500 ₽</button>
+  <a class="author" href="https://t.me/samsonov_ilya" target="_blank" rel="noopener noreferrer">Связаться с автором</a>
   <button class="textLink" data-share>Поделиться примером</button><small role="status" id="rd-shared"></small></div>
  </section>
 <div class="paperlinks"><a class="doclink" href="legal.html#owner" target="_blank" rel="noopener noreferrer">Документы и контакты</a><a class="doclink" href="legal.html#privacy" target="_blank" rel="noopener noreferrer">Политика обработки данных</a><a class="doclink" href="legal.html#analytics" target="_blank" rel="noopener noreferrer">Настройки статистики</a></div><aside data-metrics-prompt hidden aria-label="Статистика демоверсии">
  <div><strong>Разрешить статистику?</strong> В Google Формы будут отправляться действия, источник перехода и название сайта. Содержимое полей не передаётся. <a class="doclink" href="legal.html#analytics" target="_blank" rel="noopener noreferrer">Текст согласия</a></div>
  <div><button type="button" data-permit="no">Отказаться</button><button type="button" data-permit="yes">Разрешить</button></div>
 </aside> <dialog aria-labelledby="rd-title">
-  <header><h2 id="rd-title">Сайт-резюме</h2><strong data-price>2 490 ₽</strong>
+  <header><h2 id="rd-title">Сайт-резюме</h2>
    <button id="rd-close" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   </header>
   <nav aria-label="Разделы конструктора">
-   <button data-view="make">Мой сайт</button><button data-view="info">Условия</button><button data-view="qr">QR-визитка</button><button data-view="invite">Пригласить</button>
+   <button data-view="make">Примерка</button><button data-view="qr">QR-визитка</button><button data-view="info">О проекте</button>
   </nav>
   <div class="content">
-   <div class="benefit" hidden><strong>Скидка 500 ₽ после проверки кода в Telegram</strong> <span></span><button class="textLink" data-remove>Убрать код</button></div>
    <section data-pane="make">
     <div class="left">
      <div class="browser">
@@ -5817,49 +5801,30 @@ html:has(#rd dialog[open]){overflow:hidden}
       </div>
      </div>
      <div class="compare" role="group" aria-label="Сравнить форматы"><button data-mode="paper">Документ</button><button data-mode="web" aria-pressed="true">Сайт</button></div>
-     <p class="hint">Меняйте оформление и сравнивайте сайт с обычным резюме.</p>
+     <p class="hint">Выберите оформление и переключайтесь между сайтом и документом.</p>
     </div>
     <div class="fields">
-     <div class="datahint">Примерка работает в браузере. При открытии Telegram текст заявки передаётся этому сервису в ссылке. <a class="doclink" href="legal.html#privacy" target="_blank" rel="noopener noreferrer">Политика обработки данных</a></div>
+     <div class="datahint">Данные примерки остаются в браузере. <a class="doclink" href="legal.html#privacy" target="_blank" rel="noopener noreferrer">Политика обработки данных</a></div>
      <label>Имя и фамилия<input id="rd-name" maxlength="60" placeholder="Например, Саша Орлова" autocomplete="off"></label>
      <label>Профессия<input id="rd-role" maxlength="70" placeholder="Например, архитектор" autocomplete="off"></label>
      <fieldset><legend>Оформление</legend><div class="choices"></div></fieldset>
-     <details class="wishes"><summary>Что добавить на сайт?</summary>
-       <p>Отметьте пожелания для заявки. Любой набор входит в стоимость.</p>
-       <div class="features"></div>
-     </details>
-     <label class="note">Комментарий <span>· необязательно</span><textarea rows="2" maxlength="350" placeholder="Например, показать проекты до и после"></textarea></label>
+     <fieldset><legend>Раздел в меню</legend><div class="features"></div></fieldset>
     </div>
    </section>
    <section data-pane="info" hidden>
-    <h3>Что входит в стоимость</h3>
-    <p>За <b data-price>2 490 ₽</b> я подготовлю текст по вашим материалам, оформлю сайт и опубликую его. Вы получите ссылку и исходный код. Можно выбрать любые функции из обоих примеров без доплаты.</p>
-    <div class="datahint">Исполнитель — Илья Самсонов, самозанятый. <a class="doclink" href="legal.html#terms" target="_blank" rel="noopener noreferrer">Условия заказа, чек и возврат</a></div>
-    <dl class="terms">
-     <dt>Срок и оплата</dt><dd>Срок зависит от загрузки. Согласуем дату в Telegram до оплаты. Начинаю работу после предоплаты 100%.</dd>
-     <dt>Первые 3 дня</dt><dd>С момента показа первого варианта в течение трёх дней вы можете запросить до 5 правок без доплаты. С шестой правки — 500 ₽ за каждую.</dd>
-     <dt>После 3 дней</dt><dd>Каждая правка стоит 500 ₽, даже если вы использовали не все пять.</dd>
-     <dt>Большие изменения</dt><dd>Масштабная переработка стоит как новый сайт — 2 490 ₽. Объём и стоимость согласуем заранее.</dd>
-    </dl>
-    <div class="datahint">Исправление недостатков работы не расходует пять включённых правок.</div>
-    <button class="refLink" data-view="invite">500 ₽ вам и скидка 500 ₽ другу ↗</button>
+    <h3>Два резюме, два подхода</h3>
+    <p>Я Илья Самсонов. Для себя я сделал резюме с пятью направлениями. Для Дарьи собрал портфолио, в котором можно выбрать работы по теме и попробовать себя в роли редактора.</p>
     <div class="inclusions">
-     <article><b>Резюме и портфолио</b><p>Разные версии под вакансии, фотогалереи и интерактивные кейсы. Каждым направлением можно поделиться отдельно.</p></article>
-     <article><b>Индивидуальный дизайн</b><p>Цвета, шрифты и анимации под вашу профессию. Адаптация для телефона и компьютера.</p></article>
-     <article><b>Игры и достижения</b><p>Посетитель сможет попробовать рабочую задачу, пройти мини-игру или собрать достижения.</p></article>
-     <article><b>QR-визитки</b><p>Редактор с выбором направления и персональным приветствием для компании. Сохранение визиток в PNG и контакта в VCF.</p></article>
+     <article><b>Примерка дизайна</b><p>Введите имя и профессию. Выберите оформление и сравните, как те же данные выглядят на сайте и в документе.</p></article>
+     <article><b>Собственная визитка</b><p>В разделе «QR-визитка» укажите свой Telegram, адрес почты или сайта. Выберите цвет, проверьте ссылку и сохраните PNG.</p></article>
     </div>
-    <h3>Как проходит работа</h3>
-    <p>Пришлите текущее резюме или описание опыта. Обсудим, какие работы показать и на какие вакансии вы откликаетесь. После оплаты подготовлю первый вариант, соберу обратную связь и проверю готовый сайт перед публикацией.</p>
-    <details><summary>Что делать, если пока нет портфолио?</summary><p>Начнём с ваших задач и результатов. Учебные проекты и концепции обозначим отдельно.</p></details>
-    <details><summary>Можно ли заказать другой стиль?</summary><p>Да. Выберите «Обсудить» и добавьте пожелания. Можно прислать свои примеры в Telegram.</p></details>
-    <details><summary>Как откликаться на вакансии?</summary><p>Отправляйте ссылку на весь сайт, конкретное направление или подборку для компании. Для личных встреч можно скачать и распечатать QR-визитку.</p></details>
     <a class="swap textLink" href="https://samsonov0.github.io/daria/#demo">Посмотреть другой пример ↗</a>
+    <p>Вопросы о том, как устроены сайты, можно задать мне в Telegram или по почте <a class="doclink" href="mailto:ss.samsonov.il@gmail.com">ss.samsonov.il@gmail.com</a>.</p>
    </section>
    <section data-pane="qr" hidden>
     <div class="qrWrap"><canvas width="1080" height="1350" aria-label="Предпросмотр QR-визитки"></canvas><img id="rd-result" hidden alt="Готовая QR-визитка"></div>
     <div class="fields">
-     <h3>Ваша QR-визитка</h3><p>Соберите визитку бесплатно. Код откроет ваш Telegram, почту или сайт.</p><div class="datahint">Визитка создаётся в браузере. Указанные контакты увидит каждый, кому вы её передадите. <a class="doclink" href="legal.html#privacy" target="_blank" rel="noopener noreferrer">Политика обработки данных</a></div>
+     <h3>Ваша QR-визитка</h3><p>Код откроет ваш Telegram, почту или сайт.</p><div class="datahint">Визитка создаётся в браузере. Указанные контакты увидит каждый, кому вы её передадите. <a class="doclink" href="legal.html#privacy" target="_blank" rel="noopener noreferrer">Политика обработки данных</a></div>
      <label>Имя и фамилия<input id="rd-qname" maxlength="60" autocomplete="off" placeholder="Ваше имя"></label>
      <label>Профессия<input id="rd-qrole" maxlength="70" autocomplete="off" placeholder="Чем вы занимаетесь"></label>
      <label>Куда ведёт QR-код<input id="rd-contact" maxlength="180" autocomplete="off" autocapitalize="off" placeholder="@username, email или https://…" spellcheck="false"></label>
@@ -5869,38 +5834,14 @@ html:has(#rd dialog[open]){overflow:hidden}
      <small>Проверьте адрес перед печатью. Если скачивание недоступно, удерживайте изображение визитки и выберите сохранение.</small>
     </div>
    </section>
-   <section data-pane="invite" hidden>
-    <div class="ticket">
-     <div><strong>500 ₽</strong><span>вам за рекомендацию</span></div>
-     <div><strong>1 990 ₽</strong><span>другу за сайт вместо 2 490 ₽</span></div>
-    </div>
-    <div class="refGrid">
-     <article><h3>Как получить 500 ₽</h3>
-      <ol>
-       <li>Отправьте свой код Илье в Telegram, чтобы он знал, кому перевести деньги. Дождитесь подтверждения.</li>
-       <li>Поделитесь ссылкой с другом. Скидка 500 ₽ уже включена в цену по ссылке.</li>
-       <li>После оплаты заказа Илья проверит код и переведёт вам 500 ₽. Детали выплаты обсудите в Telegram.</li>
-      </ol>
-     </article>
-     <div class="refControls"><div class="datahint"><a class="doclink" href="legal.html#invite" target="_blank" rel="noopener noreferrer">Правила рекомендаций</a> · <a class="doclink" href="legal.html#privacy" target="_blank" rel="noopener noreferrer">Политика обработки данных</a></div><label>Ваш код приглашения<input id="rd-own" readonly></label>
-      <a class="primary" id="rd-register" target="_blank" rel="noopener noreferrer">Отправить код в Telegram ↗</a>
-      <label>Ссылка для друга<input id="rd-invite" readonly></label>
-      <button id="rd-copyref">Скопировать ссылку</button>
-      <small role="status" id="rd-resultref">Сохраните код и ссылку. На другом устройстве может появиться новый код.</small>
-     </div>
-    </div>
-   </section>
    <section data-pane="stats" hidden><h3>События на этом устройстве</h3><p>Только этот браузер. Переход в Telegram не означает отправку сообщения.</p><div id="rd-counts"></div></section>
   <div class="paperlinks"><a class="doclink" href="legal.html#owner" target="_blank" rel="noopener noreferrer">Документы и контакты</a><a class="doclink" href="legal.html#privacy" target="_blank" rel="noopener noreferrer">Политика обработки данных</a><a class="doclink" href="legal.html#analytics" target="_blank" rel="noopener noreferrer">Настройки статистики</a></div><aside data-metrics-prompt hidden aria-label="Статистика демоверсии">
  <div><strong>Разрешить статистику?</strong> В Google Формы будут отправляться действия, источник перехода и название сайта. Содержимое полей не передаётся. <a class="doclink" href="legal.html#analytics" target="_blank" rel="noopener noreferrer">Текст согласия</a></div>
  <div><button type="button" data-permit="no">Отказаться</button><button type="button" data-permit="yes">Разрешить</button></div>
 </aside></div>
   <footer>
-   <button type="button" class="policy" data-view="info">Предоплата 100% · 5 правок за 3 дня с показа · Условия ↗</button>
-   <div class="send"><button class="textLink" id="rd-copy">Скопировать заявку</button>
-    <a class="primary" id="rd-tg" target="_blank" rel="noopener noreferrer">Открыть Telegram <span>↗</span></a></div>
-   <small id="rd-status" role="status">При открытии Telegram получит текст черновика для @samsonov_ilya.</small>
-   <button class="primary next" data-view="make" hidden>Примерить дизайн <span>→</span></button>
+   <div class="send"><a class="author" href="https://t.me/samsonov_ilya" target="_blank" rel="noopener noreferrer">Связаться с автором</a><span class="byline">Илья Самсонов · Telegram</span></div>
+   <small class="legacy" hidden>Код исходной ссылки <b></b></small>
   </footer>
  </dialog>
 </div>
@@ -5908,22 +5849,10 @@ html:has(#rd dialog[open]){overflow:hidden}
 <script>
 (()=>{
 'use strict';
-const site='ilya', isD=site==='daria', price='2 490 ₽', urls={ilya:'https://samsonov0.github.io/ilya/',daria:'https://samsonov0.github.io/daria/'};
+const site='ilya', isD=site==='daria', urls={ilya:'https://samsonov0.github.io/ilya/',daria:'https://samsonov0.github.io/daria/'};
 const entry=()=>/^#demo(?:\/(?:qr|make|info|stats|invite|r\/[A-HJ-NP-Z2-9]{10}))?$/.test(location.hash);
-const invitedPrice='1 990 ₽';
 let ref='',refresh;
-function checkout(){return ref?invitedPrice:price}
 function demoHash(){return ref?'#demo/r/'+ref:'#demo'}
-function ownCode(){
- const key='rd-invite-code-v1',alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
- let value='';
- try{value=localStorage.getItem(key)||''}catch{}
- if(!/^[A-HJ-NP-Z2-9]{10}$/.test(value)){
-  value=Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>alphabet[b%32]).join('');
-  try{localStorage.setItem(key,value)}catch{}
- }
- return value;
-}
 const eventURL='https://docs.google.com/forms/d/e/1FAIpQLSdbdQHqEa8N3ECManOCUhqrBnLL3At3Q__HhVJio8yuv80h-A/formResponse';
 function analyticsPreference(onchange){
  const key='rd-metrics-20261230',age=180*86400000;
@@ -5972,7 +5901,7 @@ function report(event,source){
  const body=new URLSearchParams({'entry.464816307':event,'entry.1079024579':site,'entry.1544511996':source});
  try{fetch(eventURL,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body}).catch(()=>{})}catch{}
 }
-const triggers={ref_open:'Просмотры программы',ref_register:'Переходы к регистрации кода',ref_copy:'Скопированные приглашения',ref_visit:'Входы по приглашению',ref_telegram:'Переходы в Telegram со скидкой',visit:'Открытия демо',returning:'Повторные открытия',switch_example:'Переходы к другому примеру',start:'Открытия конструктора',price:'Просмотры условий',style:'Выбор дизайна',preview:'Персональный предпросмотр',compare:'Сравнения с документом',feature:'Выбор функций',copy:'Копирования заявки',telegram:'Переходы в Telegram',qr:'Открытия редактора визиток',download:'Нажатия «Скачать PNG»',share:'Поделиться примером'};
+const triggers={ref_visit:'Входы по приглашению',visit:'Открытия демо',returning:'Повторные открытия',switch_example:'Переходы к другому примеру',start:'Открытия примерки',style:'Выбор дизайна',preview:'Персональный предпросмотр',compare:'Сравнения с документом',feature:'Выбор раздела',telegram:'Переходы в Telegram к автору',qr:'Открытия редактора визиток',download:'Нажатия «Скачать PNG»',share:'Поделиться примером'};
 function totals(){
  try{return JSON.parse(localStorage.getItem('resume-demo-events-v1'))||{}}catch{return {}}
 }
@@ -6000,8 +5929,8 @@ function boot(){
   else reported=false;
   if(dialog.open&&location.hash==='#demo/stats')stats();
  });
- const dock=$('.dock'),content=$('.content'),status=$('#rd-status'),initial=status.textContent;
- const name=$('#rd-name'),role=$('#rd-role'),qName=$('#rd-qname'),qRole=$('#rd-qrole'),contact=$('#rd-contact'),note=$('textarea');
+ const dock=$('.dock'),content=$('.content');
+ const name=$('#rd-name'),role=$('#rd-role'),qName=$('#rd-qname'),qRole=$('#rd-qrole'),contact=$('#rd-contact');
  const cover=$('.cover'), art=$('.poster'), previewName=$('.name'),previewRole=$('.role');
  const themes=[
  ['Технологичный','#1c3bcc','#ffffff','#86faff'],
@@ -6009,9 +5938,9 @@ function boot(){
  ['Минимализм','#f3f1e9','#191c19','#292d27'],
  ['Креативный','#d7fe67','#221344','#793df5'],
  ['Деловой','#16293b','#f4e7d6','#ccac7e'],
- ['Обсудить','#ede9fd','#302463','#8b79c9']
+ ['Сиреневый','#ede9fd','#302463','#8b79c9']
  ];
- const wishes=['Интерактивные кейсы','Галерея работ','Анимации','Мини-игры и достижения','QR-визитки','Несколько направлений','Приветствия для компаний'];
+ const sections=['Проекты','Кейсы','Портфолио'];
  const designs=[
   '<g fill="none" stroke="var(--shape)" stroke-width="2.4">'+Array.from({length:18},(_,i)=>'<ellipse cx="90" cy="90" rx="76" ry="33" transform="rotate('+10*i+' 90 90)"/>').join('')+'</g>',
   Array.from({length:10},(_,i)=>'<ellipse cx="90" cy="53" rx="16" ry="40" transform="rotate('+36*i+' 90 90)"/>').join('')+'<circle cx="90" cy="90" r="13" fill="#ffddbd"/>',
@@ -6020,7 +5949,7 @@ function boot(){
   '<g transform="skewX(-18) translate(49 0)">'+Array.from({length:6},(_,i)=>'<rect x="'+(i*22)+'" width="14" height="'+(164-i*14)+'" opacity="'+(.44+i*.1)+'"/>').join('')+'</g>',
   '<path d="M90 10Q98 88 168 90Q98 96 90 170Q82 96 10 90Q82 88 90 10"/><circle cx="32" cy="38" r="12"/>'
  ];
- let choice=isD?1:0,color=choice,mode='web',pane='',draft='',complete=false,hasEntered=false;
+ let choice=isD?1:0,color=choice,mode='web',pane='',complete=false,hasEntered=false;
  const clean=v=>v.value.trim().replace(/\s+/g,' ');
  function paint(el,k){['--wash','--type','--shape'].forEach((v,j)=>el.style.setProperty(v,themes[k][j+1]))}
  function styleButton(k,qr=false){
@@ -6031,10 +5960,16 @@ function boot(){
   return b;
  }
  themes.forEach((v,k)=>{ $('.choices').append(styleButton(k));if(k<5)$('.colors').append(styleButton(k,true)) });
- for(const text of wishes){
-  const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.value=text;
-  label.append(check,text);$('.features').append(label);
-  check.onchange=()=>{update();track('feature')};
+ for(const text of sections){
+  const button=document.createElement('button');
+  button.type='button';button.textContent=text;
+  button.setAttribute('aria-pressed',String(text==='Проекты'));
+  button.onclick=()=>{
+   list('.features button').forEach(el=>selected(el,el===button));
+   update();track('feature');
+   if(matchMedia('(max-width:720px)').matches)content.scrollTop=0;
+  };
+  $('.features').append(button);
  }
  const selected=(btn,on)=>btn.setAttribute('aria-pressed',String(on));
  function renderDesign(){
@@ -6054,56 +5989,36 @@ function boot(){
  }
  list('[data-mode]').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);track('compare')});
  function update(){
-  const person=clean(name),job=clean(role),opts=list('.features input:checked').map(i=>i.value);
+  const person=clean(name),job=clean(role);
   const title=person||'Ваше имя';
   previewName.textContent=title;previewRole.textContent=job||'Ваша профессия';
   $('.identity').className='identity'+(title.length>28?' long':title.length>15?' medium':'');
-  $('.samplework').textContent=mode==='paper'?'Навыки':opts.includes(wishes[1])?'Портфолио':opts.includes(wishes[0])?'Кейсы':'Проекты';
+  $('.samplework').textContent=$('.features [aria-pressed=true]').textContent;
   if(person&&job&&!complete){track('preview');complete=true}
-  draft=['Здравствуйте! Хочу заказать сайт-резюме за '+checkout()+'.',ref&&'Приглашение '+ref+' · скидка 500 ₽.',person&&'Меня зовут '+person+'.',job&&'Профессия — '+job+'.',(choice===5?'Оформление хочу обсудить.':'Мне подходит стиль «'+themes[choice][0]+'».'),opts.length?'Хочу включить в сайт\n'+opts.map(v=>'• '+v).join('\n'):'Состав разделов хочу обсудить.',clean(note),'Пример — '+urls[site]+'#demo'].filter(Boolean).join('\n');
-  $('#rd-tg').href='https://t.me/samsonov_ilya?text='+encodeURIComponent(draft.toWellFormed?draft.toWellFormed():draft);
-  status.textContent=initial;
  }
- $('#rd-tg').addEventListener('click',()=>{track('telegram');if(ref)track('ref_telegram')});
+ list('.author').forEach(a=>a.addEventListener('click',()=>track('telegram')));
  async function copy(text,node,event){
   try{await navigator.clipboard.writeText(text);node.textContent='Скопировано';track(event)}
   catch{window.prompt('Скопируйте текст',text)}
  }
- $('#rd-copy').onclick=()=>copy(draft,status,'copy');
  $('[data-share]').onclick=async()=>{
-  const url=urls[site]+demoHash();
+  const url=urls[site]+'#demo';
   if(navigator.share){try{await navigator.share({title:'Пример сайта-резюме',url});track('share');return}catch(e){if(e.name==='AbortError')return}}
   await copy(url,$('#rd-shared'),'share');
  };
  const fromThreads=new URLSearchParams(location.search).get('utm_source')==='threads';
- let myCode='';
- function openInvite(){
-  if(!myCode)myCode=ownCode();
-  $('#rd-own').value=myCode;
-  $('#rd-invite').value=urls[site]+'#demo/r/'+myCode;
-  $('#rd-register').href='https://t.me/samsonov_ilya?text='+encodeURIComponent('Здравствуйте! Хочу рекомендовать ваши сайты-резюме. Закрепите за мной код '+myCode+'.');
-  track('ref_open');
- }
- $('#rd-register').onclick=()=>track('ref_register');
- $('#rd-copyref').onclick=()=>copy($('#rd-invite').value,$('#rd-resultref'),'ref_copy');
- for(const el of list('.refControls input'))el.onclick=()=>el.select();
  list('.swap').forEach(a=>a.onclick=()=>track('switch_example'));
  refresh=()=>{
-  root.classList.toggle('hasRef',!!ref);
-  list('[data-price]').forEach(n=>n.textContent=checkout());
-  $('.fold').dataset.caption='Сайт за '+checkout();
-  $('.benefit span').textContent='Код '+ref;
-  $('.benefit').hidden=!ref||!['make','info'].includes(pane);
+  $('.fold').dataset.caption='Примерка';
+  $('.legacy').hidden=!ref;
+  $('.legacy b').textContent=ref;
   list('.swap').forEach(a=>{a.search=fromThreads&&!ref?'?utm_source=threads':'';a.hash=demoHash()});
-  $('.next').textContent=pane==='qr'?'Хочу сайт за '+checkout()+' →':'Примерить дизайн →';
   update();
  };
- $('[data-remove]').onclick=()=>{ref='';history.replaceState(null,'','#demo');refresh()};
-
  $('.fold').onclick=()=>{
   const hide=dock.classList.toggle('mini');
   $('.fold').setAttribute('aria-expanded',String(!hide));
-  $('.fold').setAttribute('aria-label',hide?'Развернуть панель заказа':'Свернуть панель');
+  $('.fold').setAttribute('aria-label',hide?'Развернуть панель':'Свернуть панель');
  };
  const canvas=$('canvas'),result=$('#rd-result'),ctx=canvas.getContext('2d'),png=$('#rd-png'),feedback=$('#rd-qrStatus');
  function destination(raw){
@@ -6159,7 +6074,7 @@ function boot(){
   a.oninput=()=>{b.value=a.value;update()};
   b.oninput=()=>{a.value=b.value;draw();update()};
  }
- note.oninput=update;contact.oninput=draw;
+ contact.oninput=draw;
  function stats(){
   const counts=totals(),box=$('#rd-counts');box.replaceChildren();
   for(const [event,label] of Object.entries({...triggers,threads:'В том числе из Threads'})){
@@ -6174,12 +6089,9 @@ function boot(){
   pane=next;
   list('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==next);
   list('nav button').forEach(b=>selected(b,b.dataset.view===next));
-  $('footer').hidden=next==='stats'||next==='invite';$('.policy').hidden=next!=='make';
-  $('.send').hidden=status.hidden=next!=='make';$('.next').hidden=next==='make';
+  $('footer').hidden=next==='stats';
   refresh();
-  if(next==='invite')openInvite();
   if(next==='qr'){draw();track('qr')}
-  if(next==='info')track('price');
   if(next==='stats')stats();
   if(next==='make'){update();if(!hasEntered){track('start');hasEntered=true}}
   if(opening)dialog.showModal();
@@ -6209,7 +6121,7 @@ function sync(){
  if(inDemo&&!entered&&sub!=='stats'){
   entered=true;beginMetrics();
  }
- if(inDemo&&sub&&sub!=='r')change(sub);
+ if(inDemo&&sub&&sub!=='r')change(sub==='invite'?'info':sub);
  else if(dialog.open)dialog.close();
 }
 window.addEventListener('hashchange',sync);
