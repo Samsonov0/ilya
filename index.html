@@ -5397,19 +5397,59 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 <style>
-#qr-welcome{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:26px;padding:32px;background:#fff;color:#15294e;font:16px/1.5 system-ui,sans-serif;box-shadow:0 24px 100px #0003;text-align:left;letter-spacing:normal}
-#qr-welcome::backdrop{background:#12121970;backdrop-filter:blur(7px)}
-#qr-welcome[open]{animation:qr-welcome-enter .35s cubic-bezier(.2,.8,.2,1)}
-#qr-welcome h2{font:700 clamp(24px,5vw,34px)/1.13 system-ui,sans-serif;margin:12px 0;color:#15294e;letter-spacing:-.04em}
-#qr-welcome p{font:inherit;margin:0 0 18px;white-space:pre-wrap;overflow-wrap:anywhere;color:#15294e}
-#qr-welcome small{font:600 13px/1.4 system-ui,sans-serif;color:#244de0}
-#qr-welcome .qr-welcome-actions{display:grid;gap:8px;margin-top:24px}
-#qr-welcome button{font:600 15px/1.3 system-ui,sans-serif;min-height:48px;width:100%;border:0;border-radius:14px;padding:12px 18px;background:#244de0;color:white;cursor:pointer}
-#qr-welcome button+button{background:#eef3ff;color:#15294e}
-#qr-welcome button:focus-visible{outline:2px solid #244de0;outline-offset:3px}
+html:has(#qr-welcome[open]){overflow:hidden}
+#qr-welcome{position:fixed;inset:0;box-sizing:border-box;width:min(470px,calc(100% - 32px));max-width:none;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;border:0;padding:0;margin:auto;background:var(--paper);color:var(--ink);box-shadow:0 24px 84px -16px var(--shade);text-align:center;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.012em;-webkit-text-size-adjust:100%}
+#qr-welcome::backdrop{background:var(--veil);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+#qr-welcome *{box-sizing:border-box}
+#qr-welcome .qw-art{position:relative;display:grid;place-items:center;height:clamp(124px,37vw,168px)}
+#qr-welcome .qw-paper{padding:30px clamp(21px,6.6vw,40px) 36px}
+#qr-welcome #qr-welcome-author{color:var(--accent);font-size:15px;line-height:1.35;font-weight:600;letter-spacing:-.015em}
+#qr-welcome h2{margin:15px 0 0;overflow-wrap:anywhere;text-wrap:balance}
+#qr-welcome h2 span{display:block}
+#qr-welcome p{margin:16px auto 0;max-width:35ch;overflow-wrap:anywhere;text-wrap:balance;white-space:pre-line;color:var(--copy);font:inherit}
+#qr-welcome button{border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;transition:background .18s,transform .18s}
+#qr-welcome button svg{width:22px;height:22px;transition:transform .23s}
+#qr-welcome .qw-go{margin:28px auto 0;width:100%;min-height:54px;padding:12px 20px;gap:14px;background:var(--accent);color:white;line-height:1.3;font-family:inherit;font-weight:600;font-size:16px;letter-spacing:-.01em}
+#qr-welcome .qw-close{position:absolute;right:9px;top:9px;height:44px;width:44px;background:transparent;color:var(--ink);border-radius:50%}
+#qr-welcome .qw-close:before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--paper);opacity:.91}
+#qr-welcome .qw-close svg{position:relative;width:19px;height:19px}
+#qr-welcome button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#qr-welcome .qw-close:focus-visible{outline-color:var(--ink);outline-offset:-3px}
+#qr-welcome button:active{transform:scale(.97)}
 #qr-welcome [hidden],#ix-home-toggle[hidden],#ix-pick-box[hidden],#de-home-settings[hidden],#de-namebox[hidden]{display:none!important}
-@keyframes qr-welcome-enter{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){#qr-welcome[open]{animation:none}}
+#qr-welcome{--paper:#fff;--accent:#244cdb;--hover:#1637bb;--ink:#112345;--copy:#485a73;--shade:#00174766;--veil:rgba(15,35,80,.36);border-radius:26px}
+#qr-welcome .qw-art{overflow:hidden;background-color:#244cdb;background-image:linear-gradient(to right,#ffffff14 1px,transparent 1px),linear-gradient(#ffffff14 1px,transparent 1px),radial-gradient(ellipse at 63% 110%,#629dff,transparent 72%),linear-gradient(125deg,#183bbb,#2b5bf4 75%);background-size:28px 28px,28px 28px,cover,cover;background-position:center}
+#qr-welcome .qw-art svg{position:absolute;height:100%;width:100%;overflow:visible}
+#qr-welcome h2{font:700 clamp(25px,7.3vw,36px)/1.08 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.046em}
+#qr-welcome h2.qw-long{font-size:clamp(23px,6.6vw,31px)}
+#qr-welcome .qw-go{border-radius:15px}
+@keyframes qw-fly{from{transform:translate(-95px,46px) rotate(8deg);opacity:0}}
+@keyframes qw-draw{from{stroke-dashoffset:1}}
+@media(prefers-reduced-motion:no-preference){
+ #qr-welcome[open] .qw-plane{animation:qw-fly .75s .06s cubic-bezier(.15,.83,.3,1) both;transform-origin:250px 90px}
+ #qr-welcome[open] .qw-reveal{animation:qw-draw .76s ease-out both}
+}
+
+@media(hover:hover){
+ #qr-welcome .qw-go:hover{background:var(--hover)}
+ #qr-welcome .qw-go:hover svg{transform:translateX(4px)}
+ #qr-welcome .qw-close:hover:before{opacity:1}
+}
+@media(max-height:650px){
+ #qr-welcome .qw-art{height:110px}
+ #qr-welcome .qw-paper{padding-block:22px}
+ #qr-welcome h2,#qr-welcome p{margin-top:11px}
+ #qr-welcome .qw-go{min-height:48px;margin-top:18px}
+}
+@media(max-height:470px){
+ #qr-welcome .qw-art{display:none}
+ #qr-welcome .qw-paper{padding-block:18px}
+ #qr-welcome h2,#qr-welcome h2.qw-long{font-size:27px}
+ #qr-welcome #qr-welcome-author{padding:0 26px}
+}
+@keyframes qw-in{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@media(prefers-reduced-motion:no-preference){#qr-welcome[open]{animation:qw-in .38s cubic-bezier(.18,.8,.23,1)}}
+@media(prefers-reduced-motion:reduce){#qr-welcome *{transition:none!important}}
 </style>
 <script>
 (()=> {
@@ -5424,14 +5464,54 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }catch(e){return}
   if(document.getElementById('qr-welcome'))return;
   const dialog=document.createElement('dialog');dialog.id='qr-welcome';dialog.setAttribute('aria-labelledby','qr-welcome-title');
-  dialog.innerHTML='<small>Личное приглашение · Илья Самсонов</small><h2 id="qr-welcome-title"></h2><p></p><div class="qr-welcome-actions"><button type="button" autofocus>Познакомиться</button><button type="button">Пропустить приветствие</button></div>';
-  dialog.querySelector('h2').textContent=data[2]?'Здравствуйте, команда «'+data[2]+'»!':'Здравствуйте!';
-  dialog.querySelector('p').textContent=data[3]||'Приглашаю познакомиться с моим опытом и работами.';
+  dialog.setAttribute('aria-describedby','qr-welcome-note qr-welcome-author');
+  dialog.innerHTML=`
+    <div class="qw-art" aria-hidden="true"><svg viewBox="0 0 470 168" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="qw-fold" x2=".85" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#bad7ff"/></linearGradient>
+  <linearGradient id="qw-wing" x2="1" y2=".55"><stop stop-color="#96b9ff"/><stop offset=".45" stop-color="#f8fbff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <path id="qw-path" d="M-130 110C-10 42 98 50 131 103C154 141 104 154 94 124C80 81 173 72 218 109" pathLength="1"/>
+  <mask id="qw-mask"><use class="qw-reveal" href="#qw-path" stroke="white" stroke-width="6" stroke-dasharray="1"/></mask>
+  <path id="qw-glint" d="M0 -10Q1 -1 9 0Q1 1 0 10Q-1 1 -9 0Q-1 -1 0 -10" fill="white"/>
+ </defs>
+ <g mask="url(#qw-mask)"><use href="#qw-path" stroke="#fff" stroke-dasharray=".013 .014" stroke-width="1.8" stroke-linecap="round"/></g>
+ <use href="#qw-glint" transform="translate(154 38) scale(.8)"/><use href="#qw-glint" transform="translate(337 102) scale(1.1)"/><use href="#qw-glint" transform="translate(351 89) scale(.48)"/>
+ <g class="qw-plane">
+  <path d="M174 81 314 30 277 134 231 111 209 131 210 96Z" fill="#153ab0" opacity=".35" transform="translate(1 7)"/>
+  <path d="M210 96 209 131 314 30Z" fill="#719bfa"/>
+  <path d="M209 131 223 104 245 112Z" fill="#244ec9"/>
+  <path d="M174 81 314 30 210 96Z" fill="url(#qw-fold)"/>
+  <path d="M223 104 314 30 277 134Z" fill="url(#qw-wing)"/>
+  <path d="M174 81 314 30 277 134M223 104 314 30" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/>
+ </g>
+</svg>
+</div>
+    <div class="qw-paper">
+      <div id="qr-welcome-author">Илья Самсонов</div>
+      <h2 id="qr-welcome-title"></h2>
+      <p id="qr-welcome-note"></p>
+      <button type="button" class="qw-go" autofocus>Познакомиться<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    </div>
+    <button class="qw-close" type="button" aria-label="Пропустить приветствие" title="Пропустить приветствие"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>`;
+  const org=data[2].trim(), title=dialog.querySelector('h2');
+  title.textContent=org?'Здравствуйте,':'Здравствуйте!';
+  if(org){
+   const line=document.createElement('span');
+   line.textContent='команда «'+org+'»!';
+   title.append(line);
+   if(org.length>17)title.classList.add('qw-long');
+  }
+  dialog.querySelector('p').textContent=data[3].trim()||"Выберите направление, чтобы посмотреть мой опыт и примеры задач.";
   document.body.append(dialog);
   const close=()=>{dialog.close();dialog.remove();if(location.hash.startsWith('#welcome/'))history.replaceState(null,'',location.pathname+location.search+'#home');};
   dialog.querySelectorAll('button').forEach(b=>b.onclick=close);
+  dialog.addEventListener('click',e=>{
+   if(e.target!==dialog)return;
+   const box=dialog.getBoundingClientRect();
+   if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)close();
+  });
   dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
-  requestAnimationFrame(()=>{window.scrollTo(0,0);if(dialog.isConnected&&!dialog.open)dialog.showModal()});
+  requestAnimationFrame(()=>{window.scrollTo(0,0);if(dialog.isConnected&&!dialog.open){dialog.showModal();dialog.scrollTop=0}});
  }
  window.addEventListener('hashchange',show);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show);else show();
