@@ -5546,7 +5546,7 @@ html:has(#rd dialog[open]){overflow:hidden}
 #rd .mini :is(.swap,.start){display:none}
 #rd .mini .fold{padding:0 12px;color:var(--a)}
 #rd .mini svg{transform:rotate(180deg)}
-#rd .mini .fold:before{content:"Сайт за 2 490 ₽";font-size:14px}
+#rd .mini .fold:before{content:attr(data-caption);font-size:14px}
 @media screen{
  html:has(#rd:not([hidden]) .dock:not(.mini)){--rd-space:66px;scroll-padding-top:var(--rd-space)}
  html:has(#rd:not([hidden]) .dock:not(.mini)) body{padding-top:var(--rd-space)}
@@ -5716,12 +5716,49 @@ html:has(#rd dialog[open]){overflow:hidden}
  @keyframes rd-show{from{opacity:0;transform:translateY(12px)}}
 }
 @media print{#rd{display:none!important}html:has(#rd dialog[open]){overflow:visible}}
+
+#rd .dock .start b{font:inherit}
+#rd .dock .start>span:first-child{font-size:inherit}
+#rd .terms{display:grid;grid-template-columns:175px 1fr;gap:12px 20px;margin:20px 0;padding:20px;background:var(--tint);border-radius:16px}
+#rd dt{color:var(--a);font-weight:650}
+#rd dd{margin:0}
+#rd .policy{display:block;color:var(--muted);font-size:13px;font-weight:500;min-height:28px;padding:3px 4px;margin:0 auto 6px;line-height:1.35}
+#rd footer:has(.policy:not([hidden])){padding-top:5px}
+#rd .refLink,#rd #rd-copyref{border:1px solid var(--a);color:var(--a);font-weight:600}
+#rd .benefit{margin:14px 28px 0;padding:9px 16px;display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:14px;border-radius:12px;background:var(--tint);color:var(--a)}
+#rd .benefit button{margin-left:auto;min-height:28px;padding-block:4px;font-size:13px}
+#rd .ticket{display:grid;grid-template-columns:1fr 1fr;position:relative;background:var(--tint);border-radius:18px;text-align:center;overflow:hidden}
+#rd .ticket:before,#rd .ticket:after{content:"";position:absolute;background:var(--bg);left:50%;width:26px;height:26px;border-radius:50%;transform:translateX(-50%);top:-13px}
+#rd .ticket:after{top:auto;bottom:-13px}
+#rd .ticket div{display:grid;align-content:start;gap:7px;padding:25px 14px}
+#rd .ticket div+div{border-left:2px dashed var(--bg)}
+#rd .ticket strong{font:var(--heading);font-size:clamp(30px,5vw,54px);color:var(--a);letter-spacing:-.05em}
+#rd .refGrid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:24px}
+#rd .refGrid ol{padding-left:22px;margin:15px 0 0}
+#rd .refGrid li{margin-bottom:12px;padding-left:4px}
+#rd .refGrid li::marker{font-weight:bold;color:var(--a)}
+#rd .refControls{display:grid;align-content:start;min-width:0;gap:12px}
+#rd #rd-own{color:var(--a);font:700 19px/1.2 monospace;letter-spacing:.08em}
+#rd #rd-invite{font-size:14px}
+@media(max-width:720px){
+ #rd nav{gap:4px}
+ #rd nav button{font-size:clamp(12px,3.55vw,14px)}
+ #rd .terms,#rd .refGrid{grid-template-columns:1fr;gap:4px}
+ #rd .terms{padding:16px}
+ #rd .terms dt:not(:first-child){margin-top:9px}
+ #rd .benefit{margin:12px 14px 0;gap:3px 8px;padding:9px 12px;font-size:13px}
+ #rd .benefit strong{width:100%}
+ #rd .policy{font-size:12px;margin-bottom:3px}
+ #rd .ticket div{padding:18px 8px;font-size:13px}
+ #rd .refGrid{margin-top:16px}
+ #rd .refControls .primary{padding-inline:10px;font-size:14px}
+}
 </style>
 <template id="rd-template">
 <div id="rd" class="ilya" lang="ru">
  <aside class="dock" aria-label="Заказать сайт-резюме">
   <a class="swap" href="https://samsonov0.github.io/daria/#demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4l4 4m-4-4 4-4"/></svg><span>Другой пример</span></a>
-  <button class="primary start" data-view="make"><span>Хочу такое<span class="wide"> резюме</span></span><i></i>2 490 ₽</button>
+  <button class="primary start" data-view="make"><span>Хочу такое<span class="wide"> резюме</span></span><i></i><b data-price>2 490 ₽</b></button>
   <button class="fold" aria-label="Свернуть панель" aria-expanded="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
  </aside>
  <section class="end">
@@ -5729,16 +5766,18 @@ html:has(#rd dialog[open]){overflow:hidden}
   <p>Примерьте дизайн на себя или соберите бесплатную QR-визитку для знакомства.</p></div>
   <div class="endActions"><button class="primary" data-view="make">Примерить дизайн <span>↗</span></button>
   <button data-view="qr">Сделать QR-визитку</button>
+  <button class="refLink" data-view="invite">Пригласить друга · 500 ₽</button>
   <button class="textLink" data-share>Поделиться примером</button><small role="status" id="rd-shared"></small></div>
  </section>
  <dialog aria-labelledby="rd-title">
-  <header><h2 id="rd-title">Сайт-резюме</h2><strong>2 490 ₽</strong>
+  <header><h2 id="rd-title">Сайт-резюме</h2><strong data-price>2 490 ₽</strong>
    <button id="rd-close" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   </header>
   <nav aria-label="Разделы конструктора">
-   <button data-view="make">Мой сайт</button><button data-view="info">Что входит</button><button data-view="qr">QR бесплатно</button>
+   <button data-view="make">Мой сайт</button><button data-view="info">Условия</button><button data-view="qr">QR-визитка</button><button data-view="invite">Пригласить</button>
   </nav>
   <div class="content">
+   <div class="benefit" hidden><strong>Скидка 500 ₽ после проверки кода в Telegram</strong> <span></span><button class="textLink" data-remove>Убрать код</button></div>
    <section data-pane="make">
     <div class="left">
      <div class="browser">
@@ -5764,8 +5803,15 @@ html:has(#rd dialog[open]){overflow:hidden}
     </div>
    </section>
    <section data-pane="info" hidden>
-    <h3>Одна цена для любой профессии</h3>
-    <p>За 2 490 ₽ я подготовлю текст по вашим материалам, оформлю сайт и опубликую его. Вы можете выбрать любые функции из обоих примеров без доплаты.</p>
+    <h3>Что входит в стоимость</h3>
+    <p>За <b data-price>2 490 ₽</b> я подготовлю текст по вашим материалам, оформлю сайт и опубликую его. Вы получите ссылку и исходный код. Можно выбрать любые функции из обоих примеров без доплаты.</p>
+    <dl class="terms">
+     <dt>Срок и оплата</dt><dd>Срок зависит от загрузки. Согласуем дату в Telegram до оплаты. Начинаю работу после предоплаты 100%.</dd>
+     <dt>Первые 3 дня</dt><dd>С момента показа первого варианта в течение трёх дней вы можете запросить до 5 правок без доплаты. С шестой правки — 500 ₽ за каждую.</dd>
+     <dt>После 3 дней</dt><dd>Каждая правка стоит 500 ₽, даже если вы использовали не все пять.</dd>
+     <dt>Большие изменения</dt><dd>Масштабная переработка стоит как новый сайт — 2 490 ₽. Объём и стоимость согласуем заранее.</dd>
+    </dl>
+    <button class="refLink" data-view="invite">500 ₽ вам и скидка 500 ₽ другу ↗</button>
     <div class="inclusions">
      <article><b>Резюме и портфолио</b><p>Разные версии под вакансии, фотогалереи и интерактивные кейсы. Каждым направлением можно поделиться отдельно.</p></article>
      <article><b>Индивидуальный дизайн</b><p>Цвета, шрифты и анимации под вашу профессию. Адаптация для телефона и компьютера.</p></article>
@@ -5773,7 +5819,7 @@ html:has(#rd dialog[open]){overflow:hidden}
      <article><b>QR-визитки</b><p>Редактор с выбором направления и персональным приветствием для компании. Сохранение визиток в PNG и контакта в VCF.</p></article>
     </div>
     <h3>Как проходит работа</h3>
-    <p>Пришлите текущее резюме или описание опыта. В Telegram обсудим цель, материалы и срок. Я подготовлю первый экран, согласую его с вами, соберу остальные разделы и проверю их перед публикацией.</p>
+    <p>Пришлите текущее резюме или описание опыта. Обсудим, какие работы показать и на какие вакансии вы откликаетесь. После оплаты подготовлю первый вариант, соберу обратную связь и проверю готовый сайт перед публикацией.</p>
     <details><summary>Что делать, если пока нет портфолио?</summary><p>Начнём с ваших задач и результатов. Учебные проекты и концепции обозначим отдельно.</p></details>
     <details><summary>Можно ли заказать другой стиль?</summary><p>Да. Выберите «Обсудить» и добавьте пожелания. Можно прислать свои примеры в Telegram.</p></details>
     <details><summary>Как откликаться на вакансии?</summary><p>Отправляйте ссылку на весь сайт, конкретное направление или подборку для компании. Для личных встреч можно скачать и распечатать QR-визитку.</p></details>
@@ -5792,9 +5838,31 @@ html:has(#rd dialog[open]){overflow:hidden}
      <small>Проверьте адрес перед печатью. Если скачивание недоступно, удерживайте изображение визитки и выберите сохранение.</small>
     </div>
    </section>
+   <section data-pane="invite" hidden>
+    <div class="ticket">
+     <div><strong>500 ₽</strong><span>вам за рекомендацию</span></div>
+     <div><strong>1 990 ₽</strong><span>другу за сайт вместо 2 490 ₽</span></div>
+    </div>
+    <div class="refGrid">
+     <article><h3>Как получить 500 ₽</h3>
+      <ol>
+       <li>Отправьте свой код Илье в Telegram, чтобы он знал, кому перевести деньги. Дождитесь подтверждения.</li>
+       <li>Поделитесь ссылкой с другом. Скидка 500 ₽ уже включена в цену по ссылке.</li>
+       <li>После оплаты заказа Илья проверит код и переведёт вам 500 ₽. Детали выплаты обсудите в Telegram.</li>
+      </ol>
+     </article>
+     <div class="refControls"><label>Ваш код приглашения<input id="rd-own" readonly></label>
+      <a class="primary" id="rd-register" target="_blank" rel="noopener noreferrer">Отправить код в Telegram ↗</a>
+      <label>Ссылка для друга<input id="rd-invite" readonly></label>
+      <button id="rd-copyref">Скопировать ссылку</button>
+      <small role="status" id="rd-resultref">Сохраните код и ссылку. На другом устройстве может появиться новый код.</small>
+     </div>
+    </div>
+   </section>
    <section data-pane="stats" hidden><h3>События на этом устройстве</h3><p>Только этот браузер. Переход в Telegram не означает отправку сообщения.</p><div id="rd-counts"></div></section>
   </div>
   <footer>
+   <button type="button" class="policy" data-view="info">Предоплата 100% · 5 правок за 3 дня с показа · Условия ↗</button>
    <div class="send"><button class="textLink" id="rd-copy">Скопировать заявку</button>
     <a class="primary" id="rd-tg" target="_blank" rel="noopener noreferrer">Открыть Telegram <span>↗</span></a></div>
    <small id="rd-status" role="status">В Telegram откроется черновик для @samsonov_ilya.</small>
@@ -5807,18 +5875,39 @@ html:has(#rd dialog[open]){overflow:hidden}
 (()=>{
 'use strict';
 const site='ilya', isD=site==='daria', price='2 490 ₽', urls={ilya:'https://samsonov0.github.io/ilya/',daria:'https://samsonov0.github.io/daria/'};
-const entry=()=>/^#demo(?:\/(?:qr|make|info|stats))?$/.test(location.hash);
-const triggers={visit:'Открытия демо',returning:'Повторные открытия',switch_example:'Переходы к другому примеру',start:'Открытия конструктора',price:'Просмотры условий',style:'Выбор дизайна',preview:'Персональный предпросмотр',compare:'Сравнения с документом',feature:'Выбор функций',copy:'Копирования заявки',telegram:'Переходы в Telegram',qr:'Открытия редактора визиток',download:'Нажатия «Скачать PNG»',share:'Поделиться примером'};
+const entry=()=>/^#demo(?:\/(?:qr|make|info|stats|invite|r\/[A-HJ-NP-Z2-9]{10}))?$/.test(location.hash);
+const invitedPrice='1 990 ₽';
+let ref='',refresh;
+function checkout(){return ref?invitedPrice:price}
+function demoHash(){return ref?'#demo/r/'+ref:'#demo'}
+function ownCode(){
+ const key='rd-invite-code-v1',alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+ let value='';
+ try{value=localStorage.getItem(key)||''}catch{}
+ if(!/^[A-HJ-NP-Z2-9]{10}$/.test(value)){
+  value=Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>alphabet[b%32]).join('');
+  try{localStorage.setItem(key,value)}catch{}
+ }
+ return value;
+}
+const eventURL='https://docs.google.com/forms/d/e/1FAIpQLSdbdQHqEa8N3ECManOCUhqrBnLL3At3Q__HhVJio8yuv80h-A/formResponse';
+function report(event,source){
+ if(location.hostname!=='samsonov0.github.io'||!root||root.hidden||location.hash==='#demo/stats')return;
+ const body=new URLSearchParams({'entry.464816307':event,'entry.1079024579':site,'entry.1544511996':source});
+ try{fetch(eventURL,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',redirect:'manual',keepalive:true,body}).catch(()=>{})}catch{}
+}
+const triggers={ref_open:'Просмотры программы',ref_register:'Переходы к регистрации кода',ref_copy:'Скопированные приглашения',ref_visit:'Входы по приглашению',ref_telegram:'Переходы в Telegram со скидкой',visit:'Открытия демо',returning:'Повторные открытия',switch_example:'Переходы к другому примеру',start:'Открытия конструктора',price:'Просмотры условий',style:'Выбор дизайна',preview:'Персональный предпросмотр',compare:'Сравнения с документом',feature:'Выбор функций',copy:'Копирования заявки',telegram:'Переходы в Telegram',qr:'Открытия редактора визиток',download:'Нажатия «Скачать PNG»',share:'Поделиться примером'};
 function totals(){
  try{return JSON.parse(localStorage.getItem('resume-demo-events-v1'))||{}}catch{return {}}
 }
 function track(event){
  if(!(event in triggers))return;
- const source=new URLSearchParams(location.search).get('utm_source')==='threads'||/^https?:\/\/(?:www\.)?threads\.(net|com)\//i.test(document.referrer)?'threads':'direct';
+ const source=ref?'referral':new URLSearchParams(location.search).get('utm_source')==='threads'||/^https?:\/\/(?:www\.)?threads\.(net|com)\//i.test(document.referrer)?'threads':'direct';
  const all=totals(),key=site+'_'+event;
  all[key]=(Number(all[key])||0)+1;
  if(event==='visit'&&source==='threads')all[site+'_threads']=(Number(all[site+'_threads'])||0)+1;
  try{localStorage.setItem('resume-demo-events-v1',JSON.stringify(all))}catch{}
+ report(event,source);
  const detail={event:'resume_'+event,example:site,source};
  window.dispatchEvent(new CustomEvent('resume-demo',{detail}));
  if(Array.isArray(window.dataLayer))window.dataLayer.push(detail);
@@ -5889,26 +5978,46 @@ function boot(){
   $('.identity').className='identity'+(title.length>28?' long':title.length>15?' medium':'');
   $('.samplework').textContent=mode==='paper'?'Навыки':opts.includes(wishes[1])?'Портфолио':opts.includes(wishes[0])?'Кейсы':'Проекты';
   if(person&&job&&!complete){track('preview');complete=true}
-  draft=['Здравствуйте! Хочу заказать сайт-резюме за '+price+'.',person&&'Меня зовут '+person+'.',job&&'Профессия — '+job+'.',(choice===5?'Оформление хочу обсудить.':'Мне подходит стиль «'+themes[choice][0]+'».'),opts.length?'Хочу включить в сайт\n'+opts.map(v=>'• '+v).join('\n'):'Состав разделов хочу обсудить.',clean(note),'Пример — '+urls[site]+'#demo'].filter(Boolean).join('\n');
+  draft=['Здравствуйте! Хочу заказать сайт-резюме за '+checkout()+'.',ref&&'Приглашение '+ref+' · скидка 500 ₽.',person&&'Меня зовут '+person+'.',job&&'Профессия — '+job+'.',(choice===5?'Оформление хочу обсудить.':'Мне подходит стиль «'+themes[choice][0]+'».'),opts.length?'Хочу включить в сайт\n'+opts.map(v=>'• '+v).join('\n'):'Состав разделов хочу обсудить.',clean(note),'Пример — '+urls[site]+'#demo'].filter(Boolean).join('\n');
   $('#rd-tg').href='https://t.me/samsonov_ilya?text='+encodeURIComponent(draft.toWellFormed?draft.toWellFormed():draft);
   status.textContent=initial;
  }
- $('#rd-tg').addEventListener('click',()=>track('telegram'));
+ $('#rd-tg').addEventListener('click',()=>{track('telegram');if(ref)track('ref_telegram')});
  async function copy(text,node,event){
   try{await navigator.clipboard.writeText(text);node.textContent='Скопировано';track(event)}
   catch{window.prompt('Скопируйте текст',text)}
  }
  $('#rd-copy').onclick=()=>copy(draft,status,'copy');
  $('[data-share]').onclick=async()=>{
-  const url=urls[site]+'#demo';
+  const url=urls[site]+demoHash();
   if(navigator.share){try{await navigator.share({title:'Пример сайта-резюме',url});track('share');return}catch(e){if(e.name==='AbortError')return}}
   await copy(url,$('#rd-shared'),'share');
  };
  const fromThreads=new URLSearchParams(location.search).get('utm_source')==='threads';
- list('.swap').forEach(a=>{
-  if(fromThreads)a.search='?utm_source=threads';
-  a.onclick=()=>track('switch_example');
- });
+ let myCode='';
+ function openInvite(){
+  if(!myCode)myCode=ownCode();
+  $('#rd-own').value=myCode;
+  $('#rd-invite').value=urls[site]+'#demo/r/'+myCode;
+  $('#rd-register').href='https://t.me/samsonov_ilya?text='+encodeURIComponent('Здравствуйте! Хочу рекомендовать ваши сайты-резюме. Закрепите за мной код '+myCode+'.');
+  track('ref_open');
+ }
+ $('#rd-register').onclick=()=>track('ref_register');
+ $('#rd-copyref').onclick=()=>copy($('#rd-invite').value,$('#rd-resultref'),'ref_copy');
+ for(const el of list('.refControls input'))el.onclick=()=>el.select();
+ list('.swap').forEach(a=>a.onclick=()=>track('switch_example'));
+ refresh=()=>{
+  root.classList.toggle('hasRef',!!ref);
+  list('[data-price]').forEach(n=>n.textContent=checkout());
+  $('.fold').dataset.caption='Сайт за '+checkout();
+  $('.benefit span').textContent='Код '+ref;
+  $('.benefit').hidden=!ref||!['make','info'].includes(pane);
+  list('.swap').forEach(a=>{a.search=fromThreads&&!ref?'?utm_source=threads':'';a.hash=demoHash()});
+  $('.next').textContent=pane==='qr'?'Хочу сайт за '+checkout()+' →':'Примерить дизайн →';
+  update();
+ };
+ $('[data-remove]').onclick=()=>{ref='';history.replaceState(null,'','#demo');refresh()};
+
  $('.fold').onclick=()=>{
   const hide=dock.classList.toggle('mini');
   $('.fold').setAttribute('aria-expanded',String(!hide));
@@ -5983,9 +6092,10 @@ function boot(){
   pane=next;
   list('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==next);
   list('nav button').forEach(b=>selected(b,b.dataset.view===next));
-  $('footer').hidden=next==='stats';
+  $('footer').hidden=next==='stats'||next==='invite';$('.policy').hidden=next!=='make';
   $('.send').hidden=status.hidden=next!=='make';$('.next').hidden=next==='make';
-  $('.next').textContent=next==='qr'?'Хочу сайт за '+price+' →':'Примерить дизайн →';
+  refresh();
+  if(next==='invite')openInvite();
   if(next==='qr'){draw();track('qr')}
   if(next==='info')track('price');
   if(next==='stats')stats();
@@ -5994,7 +6104,7 @@ function boot(){
   content.scrollTop=0;
  };
  list('[data-view]').forEach(b=>b.onclick=()=>change(b.dataset.view));
- const close=()=>{dialog.close();if(location.hash.startsWith('#demo/'))history.replaceState(null,'','#demo')};
+ const close=()=>{dialog.close();if(location.hash.startsWith('#demo/'))history.replaceState(null,'',demoHash())};
  $('#rd-close').onclick=close;
  dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
  dialog.addEventListener('keydown',e=>e.stopPropagation());
@@ -6004,15 +6114,20 @@ function boot(){
 function sync(){
  const inDemo=entry(),sub=location.hash.split('/')[1];
  if(!inDemo&&!root)return;
+ const previousRef=ref;
+ if(inDemo)ref=sub==='r'?location.hash.split('/')[2]:'';
  if(inDemo&&!root)boot();
  if(!inDemo&&(!location.hash||/^#(?:home$|welcome\/|for\/|card|studio|dasha\/)/.test(location.hash))){
   if(dialog.open)dialog.close();root.hidden=true;return;
  }
- if(inDemo)root.hidden=false;
+ if(inDemo){
+  root.hidden=false;refresh();
+  if(ref&&ref!==previousRef)track('ref_visit');
+ }
  if(inDemo&&!entered&&sub!=='stats'){
   entered=true;if(totals()[site+'_visit'])track('returning');track('visit');
  }
- if(inDemo&&sub)change(sub);
+ if(inDemo&&sub&&sub!=='r')change(sub);
  else if(dialog.open)dialog.close();
 }
 window.addEventListener('hashchange',sync);
