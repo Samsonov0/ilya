@@ -5894,7 +5894,7 @@ const eventURL='https://docs.google.com/forms/d/e/1FAIpQLSdbdQHqEa8N3ECManOCUhqr
 function report(event,source){
  if(location.hostname!=='samsonov0.github.io'||!root||root.hidden||location.hash==='#demo/stats')return;
  const body=new URLSearchParams({'entry.464816307':event,'entry.1079024579':site,'entry.1544511996':source});
- try{fetch(eventURL,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',redirect:'manual',keepalive:true,body}).catch(()=>{})}catch{}
+ try{fetch(eventURL,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body}).catch(()=>{})}catch{}
 }
 const triggers={ref_open:'Просмотры программы',ref_register:'Переходы к регистрации кода',ref_copy:'Скопированные приглашения',ref_visit:'Входы по приглашению',ref_telegram:'Переходы в Telegram со скидкой',visit:'Открытия демо',returning:'Повторные открытия',switch_example:'Переходы к другому примеру',start:'Открытия конструктора',price:'Просмотры условий',style:'Выбор дизайна',preview:'Персональный предпросмотр',compare:'Сравнения с документом',feature:'Выбор функций',copy:'Копирования заявки',telegram:'Переходы в Telegram',qr:'Открытия редактора визиток',download:'Нажатия «Скачать PNG»',share:'Поделиться примером'};
 function totals(){
