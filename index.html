@@ -4698,7 +4698,8 @@ function read(s){
  try{
  if(!s||s.length>900||!/^[\w-]+$/.test(s))return;
  const [r,k,n,m]=JSON.parse(decode(s));
- if(!keys.includes(r)||!cases.some(c=>c[0]===k)||typeof n!=='string'||typeof m!=='string'||!clean(n)||n.length>48||m.length>100)return;
+ if(typeof n!=='string'||typeof m!=='string'||n.length>48||m.length>100)return;
+ if(r==='home'? !['welcome','plain'].includes(k): !keys.includes(r)||!cases.some(c=>c[0]===k)||!clean(n))return;
  return {r,k,n:clean(n),m:clean(m),token:s};
  }catch(e){}
 }
@@ -4742,22 +4743,25 @@ function invite(p){
 }
 function studio(){
  const d=draft||{r:current(),n:'',m:'',k:cases[first[current()]][0]};
- shell('#home','Все резюме','Персональная ссылка','<div class="ix-heading"><div class="ix-eyebrow">Для отклика</div><h1>Персональная ссылка</h1></div><div class="ix-studio"><div class="ix-paper"><label class="ix-field">Название компании<input id="ix-org" placeholder="Например, Север" maxlength="48"></label><label class="ix-field">Резюме<select id="ix-role">'+roles(d.r)+'</select></label><label class="ix-field">Кейс для компании<select id="ix-pick">'+cases.map(c=>'<option value="'+c[0]+'">'+c[1]+' · '+c[2]+'</option>').join('')+'</select></label><label class="ix-field">Пара строк для команды · до 100 знаков<textarea rows="3" maxlength="100" id="ix-message" placeholder="Например, готов обсудить интеграцию вашей платформы с площадками вакансий."></textarea></label>'+urlField()+'</div><div><div class="ix-highlight"><span>Предпросмотр</span><b id="ix-greet"></b><p id="ix-line"></p><strong id="ix-position"></strong><small id="ix-case"></small></div><div class="ix-actions">'+btn('preview','Открыть','open')+btn('copy','Копировать ссылку','link','ix-main')+btn('card','QR-визитка','qr')+'</div>'+feedback()+'<small>Текст хранится в самой ссылке. Его может прочитать и изменить любой, у кого она есть. Не указывайте конфиденциальные данные.</small></div></div>');
- id('org').value=d.n;id('message').value=d.m;id('pick').value=d.k;
+ shell('#home','Все резюме','Персональная ссылка','<div class="ix-heading"><div class="ix-eyebrow">Для отклика</div><h1>Персональная ссылка</h1></div><div class="ix-studio"><div class="ix-paper"><label class="ix-field">Название компании<input id="ix-org" placeholder="Например, Север" maxlength="48"></label><label class="ix-field">Что откроется по ссылке<select id="ix-role"><option value="home" '+(d.r==='home'?'selected':'')+'>Главная страница · все направления</option>'+roles(d.r)+'</select></label><label id="ix-pick-box" class="ix-field">Кейс для компании<select id="ix-pick">'+cases.map(c=>'<option value="'+c[0]+'">'+c[1]+' · '+c[2]+'</option>').join('')+'</select></label><label class="ix-field">Пара строк для команды · до 100 знаков<textarea rows="3" maxlength="100" id="ix-message" placeholder="Например, готов обсудить интеграцию вашей платформы с площадками вакансий."></textarea></label><label id="ix-home-toggle" style="display:flex;align-items:center;gap:10px;margin:12px 0;font-size:14px"><input style="width:20px;height:20px;flex:none;margin:0" type="checkbox" id="ix-welcome" checked>Показать приветствие при открытии</label>'+urlField()+'</div><div><div class="ix-highlight"><span>Предпросмотр</span><b id="ix-greet"></b><p id="ix-line"></p><strong id="ix-position"></strong><small id="ix-case"></small></div><div class="ix-actions">'+btn('preview','Открыть','open')+btn('copy','Копировать ссылку','link','ix-main')+btn('card','QR-визитка','qr')+'</div>'+feedback()+'<small>Текст хранится в самой ссылке. Его может прочитать и изменить любой, у кого она есть. Не указывайте конфиденциальные данные.</small></div></div>');
+ id('org').value=d.n;id('message').value=d.m;id('pick').value=d.r==='home'?cases[first[current()]][0]:d.k;id('welcome').checked=d.k!=='plain';
  function update(){
- const r=id('role').value,k=id('pick').value,n=clean(id('org').value),m=clean(id('message').value);
- const token=encode(JSON.stringify([r,k,n,m]));draft={r,k,n,m};
- id('greet').textContent='Здравствуйте, команда '+(n||'…')+'!';
- id('line').textContent=m;id('line').hidden=!m;
- id('position').textContent=titles[r];id('case').textContent=cases.find(c=>c[0]===k)[3];
- id('preview').disabled=!n;id('copy').disabled=id('card').disabled=!n||!urlBase();
+ const r=id('role').value,home=r==='home',k=home?(id('welcome').checked?'welcome':'plain'):id('pick').value,n=clean(id('org').value),m=clean(id('message').value);
+ const token=encode(JSON.stringify([r,k,n,m])),dest=home?(k==='welcome'?'welcome/'+token:'home'):'for/'+token;draft={r,k,n,m};
+ id('pick-box').hidden=home;id('home-toggle').hidden=!home;
+ id('greet').textContent=home&&k==='plain'?'Главная страница':n?'Здравствуйте, команда «'+n+'»!':'Здравствуйте!';
+ id('line').textContent=m;id('line').hidden=!m||(home&&k==='plain');
+ id('position').textContent=home?'Все направления':titles[r];id('case').textContent=home?(k==='welcome'?'Приветствие перед просмотром':'Без приветствия'):cases.find(c=>c[0]===k)[3];
+ const valid=home||!!n;
+ id('preview').disabled=!valid;id('copy').disabled=id('card').disabled=!valid||!urlBase();
  id('fallback').hidden=true;
- note(!n?'Введите название компании.':!urlBase()?'Для ссылки и QR укажите адрес опубликованной страницы.':'');
- id('preview').onclick=()=>location.hash='for/'+token;
- id('copy').onclick=()=>copy(urlBase()+'#for/'+token);
+ note(!valid?'Введите название компании.':!urlBase()?'Для ссылки и QR укажите адрес опубликованной страницы.':'');
+ id('preview').onclick=()=>location.hash=dest;
+ id('copy').onclick=()=>copy(urlBase()+'#'+dest);
  id('card').onclick=()=>location.hash='card/for/'+token+'/edit';
  }
- id('role').onchange=()=>{id('pick').value=cases[first[id('role').value]][0];update()};
+ id('role').onchange=()=>{if(id('role').value!=='home')id('pick').value=cases[first[id('role').value]][0];update()};
+ id('welcome').onchange=update;
  id('pick').onchange=id('org').oninput=id('message').oninput=update;
  connectBase(update);update();
 }
@@ -4840,24 +4844,24 @@ function download(blob,name){
 function card(r,p,cv,edit){
  let target=p?'invite':r||'home';
  if(p&&edit)draft={r:p.r,n:p.n,m:p.m,k:p.k};
- const back=p?(edit?'#studio':'#for/'+p.token):cv?'#resume-'+r:'#home';
- shell(back,p?(edit?'К редактору':'К обращению'):cv?'К резюме':'Все резюме','QR-визитка','<div class="ix-card"><div class="ix-portrait"><button id="ix-zoom" type="button" aria-label="Развернуть QR-визитку"><canvas id="ix-art"></canvas><i>'+ico('expand')+'</i></button>'+btn('close','Закрыть')+'</div><div class="ix-options"><div class="ix-eyebrow">Илья Самсонов</div><h1>QR-визитка</h1><label class="ix-field">Что откроется по QR-коду<select id="ix-to">'+(p?'<option value="invite">Обращение для компании</option>':'')+'<option value="home">Все направления</option>'+roles(r)+'<option value="contact">Контакт в телефоне</option></select></label>'+a('#studio',p?'Изменить QR для компании':'Создать QR для компании','qr','ix-personal')+urlField()+'<p id="ix-explain"></p><div class="ix-themes" role="group" aria-label="Цвет визитки">'+colors.map((c,i)=>'<button type="button" style="--ic:'+c[0]+'" aria-label="'+c[4]+'" title="'+c[4]+'"></button>').join('')+'</div><div class="ix-actions">'+btn('save','Сохранить PNG','save','ix-main')+btn('share','Поделиться','share')+'</div><div class="ix-actions">'+btn('copy','Копировать ссылку','link')+btn('vcard','Сохранить контакт')+'</div>' +feedback()+'</div></div>');
+ const back=p?(edit?'#studio':p.r==='home'?'#home':'#for/'+p.token):cv?'#resume-'+r:'#home';
+ shell(back,p?(edit?'К редактору':'К обращению'):cv?'К резюме':'Все резюме','QR-визитка','<div class="ix-card"><div class="ix-portrait"><button id="ix-zoom" type="button" aria-label="Развернуть QR-визитку"><canvas id="ix-art"></canvas><i>'+ico('expand')+'</i></button>'+btn('close','Закрыть')+'</div><div class="ix-options"><div class="ix-eyebrow">Илья Самсонов</div><h1>QR-визитка</h1><label class="ix-field">Что откроется по QR-коду<select id="ix-to">'+(p?'<option value="invite">'+(p.r==='home'?'Главная страница для компании':'Обращение для компании')+'</option>':'')+'<option value="home">Все направления</option>'+roles(r)+'<option value="contact">Контакт в телефоне</option></select></label>'+a('#studio',p?'Изменить QR для компании':'Создать QR для компании','qr','ix-personal')+urlField()+'<p id="ix-explain"></p><div class="ix-themes" role="group" aria-label="Цвет визитки">'+colors.map((c,i)=>'<button type="button" style="--ic:'+c[0]+'" aria-label="'+c[4]+'" title="'+c[4]+'"></button>').join('')+'</div><div class="ix-actions">'+btn('save','Сохранить PNG','save','ix-main')+btn('share','Поделиться','share')+'</div><div class="ix-actions">'+btn('copy','Копировать ссылку','link')+btn('vcard','Сохранить контакт')+'</div>' +feedback()+'</div></div>');
  const canvas=id('art'),to=id('to');
  $('.ix-personal').onclick=()=>{
-  const role=keys.includes(to.value)?to.value:(p?.r||r||draft?.r||current());
+  const role=to.value==='home'?'home':keys.includes(to.value)?to.value:(p?.r||r||draft?.r||current());
   const prev=p||draft;
-  draft={r:role,n:prev?.n||'',m:prev?.m||'',k:prev?.r===role?prev.k:cases[first[role]][0]};
+  draft={r:role,n:prev?.n||'',m:prev?.m||'',k:prev?.r===role?prev.k:role==='home'?'welcome':cases[first[role]][0]};
  };
  to.value=target;
  let url='',file,actual='';
  function update(){
  target=to.value;
- const dest=target==='contact'?'':target==='home'?'#home':target==='invite'?'#for/'+p.token:'#resume-'+target;
+ const dest=target==='contact'?'':target==='home'?'#home':target==='invite'?(p.r==='home'?(p.k==='welcome'?'#welcome/'+p.token:'#home'):'#for/'+p.token):'#resume-'+target;
  url=dest&&urlBase()?urlBase()+dest:'';
  actual=url?target:'contact';
- const sub=actual==='invite'?'Для команды '+p.n:actual==='home'?'Калининград · 5 направлений':actual==='contact'?mail:'Калининград · Открыт к предложениям';
- const title=actual==='contact'?'Сохранить контакт':actual==='home'?'Резюме и кейсы':titles[actual==='invite'?p.r:actual];
- const text=url?(actual==='invite'?'Открыть обращение':actual==='home'?'Выбрать резюме':'Открыть резюме'):'Добавить в контакты';
+ const sub=actual==='invite'?(p.n?'Для команды '+p.n:'Калининград · 5 направлений'):actual==='home'?'Калининград · 5 направлений':actual==='contact'?mail:'Калининград · Открыт к предложениям';
+ const title=actual==='contact'?'Сохранить контакт':actual==='home'||(actual==='invite'&&p.r==='home')?'Резюме и кейсы':titles[actual==='invite'?p.r:actual];
+ const text=url?(actual==='invite'&&p.r!=='home'?'Открыть обращение':actual==='home'||actual==='invite'?'Выбрать резюме':'Открыть резюме'):'Добавить в контакты';
  id('explain').textContent=url?(actual==='invite'?sub+'. ':'')+'Код ведёт на '+new URL(url).hostname+'. Нажмите на визитку, чтобы показать её крупнее.':dest?'Пока указан только контакт. Для QR со ссылкой введите адрес опубликованной страницы.':'Сканирование предложит добавить мои данные в телефон.';
  id('copy').disabled=!url;id('copy').hidden=!url;id('fallback').hidden=true;note('');
  try{paint(canvas,url||vcard(),title,sub,text)}catch(e){note('Не удалось создать QR-код. Проверьте адрес.');return}
@@ -4910,7 +4914,7 @@ function route(){
  shell('#home','Все резюме','Ссылка повреждена','<h1>Ссылка неполная</h1><p>Запросите ссылку ещё раз или откройте все резюме.</p>'+a('#home','К резюме','back'));return;
  }
  if(mode==='studio')studio();
- if(mode==='for')invite(p);
+ if(mode==='for'){if(p.r==='home')location.hash=p.k==='welcome'?'welcome/'+p.token:'home';else invite(p);}
  if(mode==='card')card(r,p,k==='cv',ctx==='edit');
  if(mode==='cases'){
  const index=cases.findIndex(c=>c[0]===k);
@@ -5389,6 +5393,48 @@ function mount(){
  checkGames();save();visit();route();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+})();
+</script>
+
+<style>
+#qr-welcome{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:26px;padding:32px;background:#fff;color:#15294e;font:16px/1.5 system-ui,sans-serif;box-shadow:0 24px 100px #0003;text-align:left;letter-spacing:normal}
+#qr-welcome::backdrop{background:#12121970;backdrop-filter:blur(7px)}
+#qr-welcome[open]{animation:qr-welcome-enter .35s cubic-bezier(.2,.8,.2,1)}
+#qr-welcome h2{font:700 clamp(24px,5vw,34px)/1.13 system-ui,sans-serif;margin:12px 0;color:#15294e;letter-spacing:-.04em}
+#qr-welcome p{font:inherit;margin:0 0 18px;white-space:pre-wrap;overflow-wrap:anywhere;color:#15294e}
+#qr-welcome small{font:600 13px/1.4 system-ui,sans-serif;color:#244de0}
+#qr-welcome .qr-welcome-actions{display:grid;gap:8px;margin-top:24px}
+#qr-welcome button{font:600 15px/1.3 system-ui,sans-serif;min-height:48px;width:100%;border:0;border-radius:14px;padding:12px 18px;background:#244de0;color:white;cursor:pointer}
+#qr-welcome button+button{background:#eef3ff;color:#15294e}
+#qr-welcome button:focus-visible{outline:2px solid #244de0;outline-offset:3px}
+#qr-welcome [hidden],#ix-home-toggle[hidden],#ix-pick-box[hidden],#de-home-settings[hidden],#de-namebox[hidden]{display:none!important}
+@keyframes qr-welcome-enter{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#qr-welcome[open]{animation:none}}
+</style>
+<script>
+(()=> {
+ function show(){
+  if(!location.hash.startsWith('#welcome/'))return;
+  let data;
+  try{
+   const token=location.hash.slice(9);
+   if(token.length>900||!/^[\w-]+$/.test(token))return;
+   data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+   if(!Array.isArray(data)||data[0]!=='home'||data[1]!=='welcome'||typeof data[2]!=='string'||typeof data[3]!=='string'||data[2].length>48||data[3].length>100)return;
+  }catch(e){return}
+  if(document.getElementById('qr-welcome'))return;
+  const dialog=document.createElement('dialog');dialog.id='qr-welcome';dialog.setAttribute('aria-labelledby','qr-welcome-title');
+  dialog.innerHTML='<small>Личное приглашение · Илья Самсонов</small><h2 id="qr-welcome-title"></h2><p></p><div class="qr-welcome-actions"><button type="button" autofocus>Познакомиться</button><button type="button">Пропустить приветствие</button></div>';
+  dialog.querySelector('h2').textContent=data[2]?'Здравствуйте, команда «'+data[2]+'»!':'Здравствуйте!';
+  dialog.querySelector('p').textContent=data[3]||'Приглашаю познакомиться с моим опытом и работами.';
+  document.body.append(dialog);
+  const close=()=>{dialog.close();dialog.remove();if(location.hash.startsWith('#welcome/'))history.replaceState(null,'',location.pathname+location.search+'#home');};
+  dialog.querySelectorAll('button').forEach(b=>b.onclick=close);
+  dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+  requestAnimationFrame(()=>{window.scrollTo(0,0);if(dialog.isConnected&&!dialog.open)dialog.showModal()});
+ }
+ window.addEventListener('hashchange',show);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show);else show();
 })();
 </script>
 </body></html>
