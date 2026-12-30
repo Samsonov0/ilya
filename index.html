@@ -4656,6 +4656,7 @@ module.exports = {
 };
 
 }},cache={};function load(k){if(!cache[k]){const m={exports:{}};cache[k]=m;modules[k](load,m)}return cache[k].exports}return load('./index')})();
+document.addEventListener('resume-request-qr',e=>{if(e.detail&&document.getElementById('rd'))e.detail.engine=Matrix});
 const titles={ai:'AI Forward Deployed Engineer',python:'Python Backend Developer',analyst:'Системный и бизнес-аналитик',support:'Инженер поддержки L2/L3',sales:'B2B-продажи IT-решений'};
 const profiles={ai:'Изучаю, как работает команда, нахожу повторяющиеся операции и внедряю автоматизацию. В собственном приложении интегрировал языковую модель и предусмотрел проверку ответа.',python:'Проектирую API и интеграции на Python. В HR Rocket разработал адаптеры для площадок вакансий и настроил асинхронный обмен через RabbitMQ.',analyst:'Разбираю процессы вместе с заказчиком, формализую требования и ставлю задачи разработчикам. Проверяю, что готовое решение соответствует договорённостям.',support:'Разбираю сбои в работе API и баз данных, нахожу причину по логам и коду. Работал с серверами по SSH и подключался к компьютерам заказчиков через AnyDesk.',sales:'Участвовал в запуске холодных B2B-продаж IT-решений с нуля. Обсуждал задачи бизнеса с собственниками и руководителями, показывал продукт на их сценариях.'};
 const cases=[
@@ -5516,6 +5517,485 @@ html:has(#qr-welcome[open]){overflow:hidden}
  }
  window.addEventListener('hashchange',show);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show);else show();
+})();
+</script>
+
+<style>
+html:has(#rd dialog[open]){overflow:hidden}
+#rd{--a:#2049d9;--ink:#112444;--muted:#52647e;--line:#dce4ef;--bg:white;--tint:#eef4ff;--r:15px;--heading:700 33px/1.05 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;--font:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font:15px/1.44 var(--font);color:var(--ink);letter-spacing:-.012em;-webkit-text-size-adjust:100%}
+#rd.daria{--a:#a91336;--ink:#411520;--muted:#79525b;--line:#efd8d7;--bg:#fffbf6;--tint:#ffe4eb;--r:30px;--heading:normal 39px/.99 "Times New Roman",serif}
+#rd *,#rd *:before,#rd *:after{box-sizing:border-box}
+#rd [hidden],#rd dialog:not([open]){display:none!important}
+#rd :is(h2,h3,p,fieldset){margin:0;padding:0;border:0;min-width:0}
+#rd :is(a,button,summary){font:inherit;font-weight:600;letter-spacing:inherit;cursor:pointer;touch-action:manipulation;color:inherit;text-decoration:none}
+#rd :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.18;background:none;border:0;border-radius:var(--r);padding:10px 14px;min-height:44px;transition:background .16s,box-shadow .16s,transform .16s}
+#rd svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#rd :is(a,button,summary,input,textarea):focus-visible{outline:2px solid var(--a);outline-offset:2px}
+#rd .primary{color:white;background:var(--a);padding:13px 20px;min-height:49px;white-space:nowrap}
+#rd .primary:disabled{opacity:.55;cursor:default}
+#rd .primary>span:last-child{font-size:20px;line-height:1}
+#rd .dock{display:flex;align-items:center;position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:999998;box-shadow:0 10px 40px #160c3029,0 1px 5px #140b2e14;border:1px solid var(--line);border-radius:calc(var(--r) + 7px);padding:6px;gap:4px;background:var(--bg);white-space:nowrap;max-width:calc(100vw - 16px)}
+#rd .dock .swap{font-size:14px}
+#rd .start i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.8}
+#rd .fold{padding:0;min-width:37px;color:var(--muted)}
+#rd .dock.mini{left:auto;right:14px;transform:none;padding:2px}
+#rd .mini :is(.swap,.start){display:none}
+#rd .mini .fold{padding:0 12px;color:var(--a)}
+#rd .mini svg{transform:rotate(180deg)}
+#rd .mini .fold:before{content:"Сайт за 2 490 ₽";font-size:14px}
+html:has(#rd:not([hidden])){scroll-padding-bottom:100px}
+html:has(#rd:not([hidden])) #ia-toast{bottom:calc(94px + env(safe-area-inset-bottom,0px))}
+#rd .end{display:flex;align-items:center;justify-content:space-between;gap:32px;background:var(--tint);padding:64px max(calc((100vw - 980px)/2),6vw) calc(138px + env(safe-area-inset-bottom,0px))}
+#rd .end h2{font:var(--heading);font-size:clamp(34px,4.7vw,61px);letter-spacing:-.05em}
+#rd .end p{margin-top:16px;font-size:17px;max-width:410px}
+#rd .endActions{display:grid;min-width:246px;gap:6px}
+#rd .endActions button:nth-child(2){background:var(--bg);color:var(--a)}
+#rd .textLink{color:var(--a);padding:8px 0;font-size:14px}
+#rd dialog{width:min(920px,calc(100% - 32px));height:fit-content;max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);max-width:none;display:flex;flex-direction:column;margin:auto;padding:0;background:var(--bg);color:inherit;box-shadow:0 24px 80px #0e132933;border:none;border-radius:26px;overflow:hidden;font:inherit;letter-spacing:inherit}
+#rd dialog::backdrop{background:#121c3d66;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#rd.daria dialog::backdrop{background:#39122066}
+#rd header,#rd nav,#rd footer{display:flex;align-items:center;gap:12px;padding:0 30px;flex:none}
+#rd header{padding-top:18px}
+#rd header h2,#rd h3{font:var(--heading);letter-spacing:-.04em}
+#rd header strong{color:var(--a);font-size:18px;white-space:nowrap}
+#rd-close{margin-left:auto;background:var(--tint)!important;width:42px}
+#rd #rd-close:focus-visible{outline-offset:-3px}
+#rd nav{border-bottom:1px solid var(--line);gap:22px;margin-top:8px}
+#rd nav button{border-radius:0;padding:10px 0 12px;color:var(--muted);font-size:15px;border-bottom:3px solid transparent}
+#rd nav [aria-pressed=true]{border-color:var(--a);color:var(--a)}
+#rd .content{min-height:0;overflow:auto;overscroll-behavior:contain}
+#rd [data-pane]{padding:25px 30px 28px}
+#rd :is([data-pane=make],[data-pane=qr]){display:grid;grid-template-columns:1.08fr 1fr;gap:32px;align-items:start}
+#rd :is(.left,.qrWrap){position:sticky;top:18px;min-width:0}
+#rd .browser{border:1px solid var(--line);overflow:hidden;border-radius:16px;background:#fff;box-shadow:0 5px 15px #10162c08}
+#rd .bar{display:flex;gap:5px;padding:10px 13px;align-items:center;color:#5a6274;font:500 12px/1.1 var(--font)}
+#rd .bar span{width:7px;height:7px;border-radius:50%;background:#cbd2e0}
+#rd .bar b{margin-left:auto;font-weight:500}
+#rd .cover{container-type:inline-size;display:flex;flex-direction:column;justify-content:flex-end;position:relative;min-height:285px;padding:22px;isolation:isolate;overflow:hidden;background:var(--wash);color:var(--type)}
+#rd .identity{margin-top:95px;overflow-wrap:anywhere;position:relative}
+#rd .role{font-size:clamp(14px,4.3cqw,20px);display:block;color:inherit;margin-bottom:7px;font-weight:500}
+#rd .name{display:block;font-size:clamp(29px,12cqw,56px);line-height:1;letter-spacing:-.058em;text-wrap:balance}
+#rd .identity.medium .name{font-size:clamp(25px,9cqw,40px)}
+#rd .identity.long .name{font-size:clamp(21px,7cqw,32px)}
+#rd .samplelinks{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:flex-start;font-size:12px;line-height:1.25;font-weight:550;margin-top:24px;padding-top:12px;border-top:1px solid currentColor}
+#rd .samplelinks span:last-child{margin-left:auto}
+#rd .poster{position:absolute;inset:0;z-index:-1;overflow:hidden}
+#rd .poster svg{width:165px;height:165px;position:absolute;top:-28px;right:-20px;stroke:none;fill:var(--shape)}
+#rd [data-design="0"] .poster{background-image:linear-gradient(90deg,#ffffff17 1px,transparent 1px),linear-gradient(#ffffff17 1px,transparent 1px);background-size:23px 23px}
+#rd [data-design="1"] .poster{background:radial-gradient(var(--type) 1.15px,transparent 1.45px) 0 0/19px 19px;mask-image:linear-gradient(#000 14%,transparent 46%)}
+#rd [data-design="1"] .name{font-family:"Times New Roman",serif;font-weight:400;font-style:italic;letter-spacing:-.05em}
+#rd [data-design="1"] .role{font-family:Georgia,serif}
+#rd [data-design="2"] .name{font-weight:400}
+#rd [data-design="3"] .name{font-weight:850;font-style:italic;letter-spacing:-.06em}
+#rd [data-design="4"] .name{font-family:Georgia,serif;font-weight:400;line-height:1.08}
+#rd .cover.paper{background:white;color:#232323;justify-content:flex-start;padding:28px}
+#rd .paper .poster{display:none}
+#rd .paper .identity{margin:0;display:flex;flex-direction:column-reverse}
+#rd .paper .identity .name{font:bold 23px/1.1 Arial;letter-spacing:0}
+#rd .paper .role{font:14px Arial;margin-top:8px}
+#rd .paper .samplelinks{flex-direction:column;gap:12px;font:600 13px Arial;color:#444;margin-top:12px}
+#rd .paper .samplelinks span{margin:0}
+#rd .paper .samplelinks span:after{display:block;margin-top:5px;content:"";height:17px;background:linear-gradient(#dedede 3px,transparent 3px) 0 0/100% 7px;clip-path:polygon(0 0,100% 0,100% 75%,65% 75%,65% 100%,0 100%)}
+#rd .compare{display:flex;justify-content:center;gap:5px;margin:12px auto 4px}
+#rd .compare button{font-size:14px;min-height:38px;color:var(--muted)}
+#rd .compare button[aria-pressed=true]{background:var(--tint);color:var(--a)}
+#rd :is(small,.hint,.wishes p){font-size:13px;color:var(--muted);line-height:1.35}
+#rd .hint{text-align:center;max-width:36ch;margin:auto;text-wrap:balance}
+#rd .fields{display:grid;gap:15px;min-width:0}
+#rd :is(label,legend,summary){font-size:14px;font-weight:600;padding:0}
+#rd label span{font-weight:400;color:var(--muted)}
+#rd :is(input:not([type=checkbox]),textarea){background:var(--bg);font:16px/1.35 var(--font);color:var(--ink);width:100%;margin-top:6px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;display:block;min-width:0}
+#rd textarea{resize:vertical;min-height:57px}
+#rd .choices,#rd .colors{display:flex;flex-wrap:wrap;gap:6px}
+#rd .choices{margin-top:7px}
+#rd .choices button,#rd .colors button{font-weight:500;font-size:13px;border:1px solid var(--line);border-radius:12px;min-height:38px;padding:8px 10px;gap:6px}
+#rd :is(.choices,.colors) button[aria-pressed=true]{border-color:var(--a);color:var(--a);background:var(--tint);box-shadow:inset 0 0 0 .4px var(--a)}
+#rd .dot{display:block;width:16px;height:16px;border-radius:50%;background:linear-gradient(125deg,var(--wash) 50%,var(--shape) 50%);box-shadow:inset 0 0 0 1px #0001}
+#rd details{border-block:1px solid var(--line)}
+#rd details+details{border-top:none}
+#rd summary{display:flex;gap:8px;align-items:center;justify-content:space-between;list-style:none;padding:12px 0}
+#rd summary::-webkit-details-marker{display:none}
+#rd summary:after{content:"+";font:22px/1 var(--font);color:var(--a)}
+#rd details[open] summary:after{content:"−"}
+#rd .features{display:grid;gap:2px;padding:6px 0 10px}
+#rd .features label{display:flex;gap:9px;align-items:center;cursor:pointer;font-weight:450;padding-block:6px}
+#rd input[type=checkbox]{accent-color:var(--a);width:18px;height:18px;margin:0}
+#rd footer{display:block;padding-block:16px;border-top:1px solid var(--line);text-align:center}
+#rd .send{display:flex;justify-content:center;gap:25px}
+#rd footer small{display:block;margin-top:7px}
+#rd .inclusions{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;margin:24px 0;padding:21px 0;border-block:1px solid var(--line)}
+#rd h3{font-size:28px}
+#rd.daria h3{font-size:32px}
+#rd [data-pane=info] p,#rd [data-pane=stats] p{color:var(--muted);margin:7px 0 16px}
+#rd .inclusions p{margin-bottom:0!important}
+#rd [data-pane=info] .swap{margin-top:13px}
+#rd canvas{width:min(100%,328px);margin:auto;display:block;border-radius:13px}
+#rd .qrWrap{background:var(--tint);padding:18px;border-radius:16px}
+#rd #rd-qrStatus{overflow-wrap:anywhere}
+#rd #rd-counts div{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding:9px 0;font-variant-numeric:tabular-nums}
+@media(hover:hover){
+ #rd :is(a,button):hover{background:var(--tint)}
+ #rd .primary:not(:disabled):hover{background:var(--a);transform:translateY(-1px);box-shadow:0 5px 15px #14172e30}
+}
+@media(max-width:720px){
+ #rd .end{display:grid;gap:22px;padding-top:42px}
+ #rd .endActions{min-width:0}
+ #rd .end p{font-size:15px}
+ #rd .wide{display:none}
+ #rd .dock{gap:2px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding:5px;justify-content:center}
+ #rd .dock .swap{font-size:13px;white-space:normal;line-height:1.15;padding:6px 7px;gap:7px;text-align:left}
+ #rd .dock .swap span{width:56px}
+ #rd .dock .primary{gap:6px;padding:10px 13px;font-size:14px;min-height:45px}
+ #rd .fold{min-width:33px}
+ #rd dialog{margin:auto auto 0;border-radius:22px 22px 0 0;width:100%;max-height:96vh;max-height:96dvh}
+ #rd :is(header,nav,footer,[data-pane]){padding-inline:18px}
+ #rd header{padding-top:9px;gap:9px}
+ #rd header h2{font-size:25px}
+ #rd header strong{font-size:16px}
+ #rd nav{justify-content:space-between;gap:6px;margin-top:0}
+ #rd nav button{font-size:14px;padding-block:9px 7px}
+ #rd :is([data-pane=make],[data-pane=qr]){grid-template-columns:100%;gap:15px;padding-block:14px 20px}
+ #rd :is(.left,.qrWrap){position:static}
+ #rd .cover{min-height:170px;padding:15px}
+ #rd .poster svg{width:110px;height:110px;top:-17px;right:-10px}
+ #rd .identity{margin-top:48px}
+ #rd .samplelinks{margin-top:13px;padding-top:8px;gap:5px 12px}
+ #rd .compare{margin:5px auto 0}
+ #rd .compare button{min-height:36px;padding:6px 14px}
+ #rd .hint{display:none}
+ #rd .fields{gap:12px}
+ #rd footer{padding:11px 14px calc(11px + env(safe-area-inset-bottom,0px))}
+ #rd .send{gap:12px;justify-content:space-evenly}
+ #rd .send .primary{padding:10px 15px;font-size:15px;min-height:46px}
+ #rd .send .textLink{max-width:100px;font-size:13px}
+ #rd footer small{font-size:12px;margin:5px auto 0;text-wrap:balance}
+ #rd .inclusions{grid-template-columns:1fr;gap:12px}
+ #rd .qrWrap{padding:9px}
+ #rd canvas{width:184px}
+}
+@media(max-width:365px){
+ #rd .dock .swap svg{display:none}
+ #rd .dock .primary{padding-inline:10px;font-size:13px}
+ #rd :is(header,nav,footer,[data-pane]){padding-inline:12px}
+ #rd nav button{font-size:13px}
+ #rd .send .primary{font-size:14px;padding-inline:10px}
+ #rd header h2{font-size:22px}
+ #rd .samplelinks{font-size:11px}
+}
+@media(max-height:500px){
+ #rd dialog{max-height:100dvh}
+ #rd header{padding-top:3px}
+ #rd nav{margin-top:0}
+ #rd footer{padding-block:5px}
+ #rd footer small{display:none}
+ #rd .dock{bottom:3px}
+ #rd .left,#rd .qrWrap{position:static}
+}
+@media(prefers-reduced-motion:no-preference){
+ #rd dialog[open]{animation:rd-show .25s ease-out}
+ #rd .poster svg{animation:rd-show .42s ease-out}
+ @keyframes rd-show{from{opacity:0;transform:translateY(12px)}}
+}
+@media print{#rd{display:none!important}html:has(#rd dialog[open]){overflow:visible}}
+</style>
+<template id="rd-template">
+<div id="rd" class="ilya" lang="ru">
+ <aside class="dock" aria-label="Заказать сайт-резюме">
+  <a class="swap" href="https://samsonov0.github.io/daria/#demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17m-4-4 4 4-4 4M21 17H4l4 4m-4-4 4-4"/></svg><span>Другой пример</span></a>
+  <button class="primary start" data-view="make"><span>Хочу такое<span class="wide"> резюме</span></span><i></i>2 490 ₽</button>
+  <button class="fold" aria-label="Свернуть панель" aria-expanded="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+ </aside>
+ <section class="end">
+  <div><h2>Как будет выглядеть<br>ваше резюме?</h2>
+  <p>Примерьте дизайн на себя или соберите бесплатную QR-визитку для знакомства.</p></div>
+  <div class="endActions"><button class="primary" data-view="make">Примерить дизайн <span>↗</span></button>
+  <button data-view="qr">Сделать QR-визитку</button>
+  <button class="textLink" data-share>Поделиться примером</button><small role="status" id="rd-shared"></small></div>
+ </section>
+ <dialog aria-labelledby="rd-title">
+  <header><h2 id="rd-title">Сайт-резюме</h2><strong>2 490 ₽</strong>
+   <button id="rd-close" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </header>
+  <nav aria-label="Разделы конструктора">
+   <button data-view="make">Мой сайт</button><button data-view="info">Что входит</button><button data-view="qr">QR бесплатно</button>
+  </nav>
+  <div class="content">
+   <section data-pane="make">
+    <div class="left">
+     <div class="browser">
+      <div class="bar"><span></span><span></span><span></span><b>Первый экран</b></div>
+      <div class="cover" data-design="0">
+       <div class="poster" aria-hidden="true"></div>
+       <div class="identity"><small class="role"></small><strong class="name"></strong></div>
+       <div class="samplelinks"><span>Обо мне</span><span class="samplework">Проекты</span><span>Контакты ↗</span></div>
+      </div>
+     </div>
+     <div class="compare" role="group" aria-label="Сравнить форматы"><button data-mode="paper">Документ</button><button data-mode="web" aria-pressed="true">Сайт</button></div>
+     <p class="hint">Эскиз первого экрана. Финальный дизайн обсудим с вами.</p>
+    </div>
+    <div class="fields">
+     <label>Имя и фамилия<input id="rd-name" maxlength="60" placeholder="Например, Саша Орлова" autocomplete="off"></label>
+     <label>Профессия<input id="rd-role" maxlength="70" placeholder="Например, архитектор" autocomplete="off"></label>
+     <fieldset><legend>Оформление</legend><div class="choices"></div></fieldset>
+     <details class="wishes"><summary>Что добавить на сайт?</summary>
+       <p>Отметьте пожелания для заявки. Любой набор входит в стоимость.</p>
+       <div class="features"></div>
+     </details>
+     <label class="note">Пожелания <span>· по желанию</span><textarea rows="2" maxlength="350" placeholder="Например, показать проекты до и после"></textarea></label>
+    </div>
+   </section>
+   <section data-pane="info" hidden>
+    <h3>Одна цена для любой профессии</h3>
+    <p>За 2 490 ₽ я подготовлю текст по вашим материалам, оформлю сайт и опубликую его. Вы можете выбрать любые функции из обоих примеров без доплаты.</p>
+    <div class="inclusions">
+     <article><b>Резюме и портфолио</b><p>Разные версии под вакансии, фотогалереи и интерактивные кейсы. Каждым направлением можно поделиться отдельно.</p></article>
+     <article><b>Индивидуальный дизайн</b><p>Цвета, шрифты и анимации под вашу профессию. Адаптация для телефона и компьютера.</p></article>
+     <article><b>Игры и достижения</b><p>Посетитель сможет попробовать рабочую задачу, пройти мини-игру или собрать достижения.</p></article>
+     <article><b>QR-визитки</b><p>Редактор с выбором направления и персональным приветствием для компании. Сохранение визиток в PNG и контакта в VCF.</p></article>
+    </div>
+    <h3>Как проходит работа</h3>
+    <p>Пришлите текущее резюме или описание опыта. В Telegram обсудим цель, материалы и срок. Я подготовлю первый экран, согласую его с вами, соберу остальные разделы и проверю их перед публикацией.</p>
+    <details><summary>Что делать, если пока нет портфолио?</summary><p>Начнём с ваших задач и результатов. Учебные проекты и концепции обозначим отдельно.</p></details>
+    <details><summary>Можно ли заказать другой стиль?</summary><p>Да. Выберите «Обсудить» и добавьте пожелания. Можно прислать свои примеры в Telegram.</p></details>
+    <details><summary>Как откликаться на вакансии?</summary><p>Отправляйте ссылку на весь сайт, конкретное направление или подборку для компании. Для личных встреч можно скачать и распечатать QR-визитку.</p></details>
+    <a class="swap textLink" href="https://samsonov0.github.io/daria/#demo">Посмотреть другой пример ↗</a>
+   </section>
+   <section data-pane="qr" hidden>
+    <div class="qrWrap"><canvas width="1080" height="1350" aria-label="Предпросмотр QR-визитки"></canvas></div>
+    <div class="fields">
+     <h3>Ваша QR-визитка</h3><p>Соберите визитку бесплатно. Код откроет ваш Telegram, почту или сайт.</p>
+     <label>Имя и фамилия<input id="rd-qname" maxlength="60" autocomplete="off" placeholder="Ваше имя"></label>
+     <label>Профессия<input id="rd-qrole" maxlength="70" autocomplete="off" placeholder="Чем вы занимаетесь"></label>
+     <label>Куда ведёт QR-код<input id="rd-contact" maxlength="180" autocomplete="off" autocapitalize="off" placeholder="@username, email или https://…" spellcheck="false"></label>
+     <div class="colors" role="group" aria-label="Цвет визитки"></div>
+     <small id="rd-qrStatus" role="status"></small>
+     <button class="primary" id="rd-png" disabled>Скачать PNG ↓</button>
+     <small>Визитка создаётся на вашем устройстве. Проверьте адрес перед печатью.</small>
+    </div>
+   </section>
+   <section data-pane="stats" hidden><h3>События на этом устройстве</h3><p>Только этот браузер. Переход в Telegram не означает отправку сообщения.</p><div id="rd-counts"></div></section>
+  </div>
+  <footer>
+   <div class="send"><button class="textLink" id="rd-copy">Скопировать заявку</button>
+    <a class="primary" id="rd-tg" target="_blank" rel="noopener noreferrer">Открыть Telegram <span>↗</span></a></div>
+   <small id="rd-status" role="status">Откроется черновик для @samsonov_ilya. Отправляете вы.</small>
+   <button class="primary next" data-view="make" hidden>Примерить дизайн <span>→</span></button>
+  </footer>
+ </dialog>
+</div>
+</template>
+<script>
+(()=>{
+'use strict';
+const site='ilya', isD=site==='daria', price='2 490 ₽', urls={ilya:'https://samsonov0.github.io/ilya/',daria:'https://samsonov0.github.io/daria/'};
+const entry=()=>/^#demo(?:\/(?:qr|make|info|stats))?$/.test(location.hash);
+const triggers={visit:'Открытия демо',returning:'Повторные открытия',switch_example:'Переходы к другому примеру',start:'Открытия конструктора',price:'Просмотры условий',style:'Выбор дизайна',preview:'Персональный предпросмотр',compare:'Сравнения с документом',feature:'Выбор функций',copy:'Копирования заявки',telegram:'Переходы в Telegram',qr:'Открытия редактора визиток',download:'Скачивания PNG',share:'Поделиться примером'};
+function totals(){
+ try{return JSON.parse(localStorage.getItem('resume-demo-events-v1'))||{}}catch{return {}}
+}
+function track(event){
+ if(!(event in triggers))return;
+ const source=new URLSearchParams(location.search).get('utm_source')==='threads'||/^https?:\/\/(?:www\.)?threads\.(net|com)\//i.test(document.referrer)?'threads':'direct';
+ const all=totals(),key=site+'_'+event;
+ all[key]=(Number(all[key])||0)+1;
+ if(event==='visit'&&source==='threads')all[site+'_threads']=(Number(all[site+'_threads'])||0)+1;
+ try{localStorage.setItem('resume-demo-events-v1',JSON.stringify(all))}catch{}
+ const detail={event:'resume_'+event,example:site,source};
+ window.dispatchEvent(new CustomEvent('resume-demo',{detail}));
+ if(Array.isArray(window.dataLayer))window.dataLayer.push(detail);
+}
+let root,dialog,change,entered=false;
+function boot(){
+ document.body.append(document.querySelector('#rd-template').content.cloneNode(true));
+ root=document.querySelector('#rd');
+ const $=q=>root.querySelector(q), list=q=>Array.from(root.querySelectorAll(q));
+ dialog=$('dialog');
+ const dock=$('.dock'),content=$('.content'),status=$('#rd-status'),initial=status.textContent;
+ const name=$('#rd-name'),role=$('#rd-role'),qName=$('#rd-qname'),qRole=$('#rd-qrole'),contact=$('#rd-contact'),note=$('textarea');
+ const cover=$('.cover'), art=$('.poster'), previewName=$('.name'),previewRole=$('.role');
+ const themes=[
+ ['Технологичный','#1c3bcc','#ffffff','#86faff'],
+ ['Fashion','#ffd5e1','#761432','#bf153d'],
+ ['Минимализм','#f3f1e9','#191c19','#292d27'],
+ ['Креативный','#d7fe67','#221344','#793df5'],
+ ['Деловой','#16293b','#f4e7d6','#ccac7e'],
+ ['Обсудить','#ede9fd','#302463','#8b79c9']
+ ];
+ const wishes=['Интерактивные кейсы','Галерея работ','Анимации','Мини-игры и достижения','QR-визитки','Несколько направлений','Приветствия для компаний'];
+ const designs=[
+  '<g fill="none" stroke="var(--shape)" stroke-width="2.4">'+Array.from({length:18},(_,i)=>'<ellipse cx="90" cy="90" rx="76" ry="33" transform="rotate('+10*i+' 90 90)"/>').join('')+'</g>',
+  Array.from({length:10},(_,i)=>'<ellipse cx="90" cy="53" rx="16" ry="40" transform="rotate('+36*i+' 90 90)"/>').join('')+'<circle cx="90" cy="90" r="13" fill="#ffddbd"/>',
+  '<circle cx="85" cy="83" r="64"/><circle cx="45" cy="124" r="32" fill="#ff6539"/>',
+  '<path d="M92 6 104 56 150 25 126 71 180 71 133 97 175 139 118 121 124 178 87 134 54 178 57 123 6 145 38 102 0 80 49 69 22 20 74 53Z"/><circle cx="90" cy="94" r="24" fill="var(--wash)"/>',
+  '<g transform="skewX(-18) translate(49 0)">'+Array.from({length:6},(_,i)=>'<rect x="'+(i*22)+'" width="14" height="'+(164-i*14)+'" opacity="'+(.44+i*.1)+'"/>').join('')+'</g>',
+  '<path d="M90 10Q98 88 168 90Q98 96 90 170Q82 96 10 90Q82 88 90 10"/><circle cx="32" cy="38" r="12"/>'
+ ];
+ let choice=isD?1:0,color=choice,mode='web',pane='',draft='',complete=false,hasEntered=false;
+ const clean=v=>v.value.trim().replace(/\s+/g,' ');
+ function paint(el,k){['--wash','--type','--shape'].forEach((v,j)=>el.style.setProperty(v,themes[k][j+1]))}
+ function styleButton(k,qr=false){
+  const b=document.createElement('button');b.type='button';b.dataset.option=k;
+  b.innerHTML='<i class="dot" aria-hidden="true"></i>';paint(b,k);
+  b.append(qr?['Синий','Розовый','Светлый','Лайм','Графит'][k]:themes[k][0]);
+  b.onclick=()=>{if(qr){color=k;draw()}else{choice=k;renderDesign();track('style');if(matchMedia('(max-width:720px)').matches)content.scrollTop=0}};
+  return b;
+ }
+ themes.forEach((v,k)=>{ $('.choices').append(styleButton(k));if(k<5)$('.colors').append(styleButton(k,true)) });
+ for(const text of wishes){
+  const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.value=text;
+  label.append(check,text);$('.features').append(label);
+  check.onchange=()=>{update();track('feature')};
+ }
+ const selected=(btn,on)=>btn.setAttribute('aria-pressed',String(on));
+ function renderDesign(){
+  paint(cover,choice);cover.dataset.design=choice;
+  art.innerHTML='<svg viewBox="0 0 180 180" aria-hidden="true">'+designs[choice]+'</svg>';
+  list('.choices button').forEach((b,i)=>selected(b,i===choice));
+  setMode('web');
+ }
+ function setMode(next){
+  mode=next;
+  list('[data-mode]').forEach(b=>selected(b,b.dataset.mode===mode));
+  cover.classList.toggle('paper',mode==='paper');
+  $('.bar b').textContent=mode==='paper'?'Резюме · документ':'Эскиз первого экрана';
+  $('.samplelinks span:first-child').textContent=mode==='web'?'Обо мне':'Опыт работы';
+  $('.samplelinks span:last-child').textContent=mode==='web'?'Контакты ↗':'Контакты';
+  update();
+ }
+ list('[data-mode]').forEach(b=>b.onclick=()=>{setMode(b.dataset.mode);track('compare')});
+ function update(){
+  const person=clean(name),job=clean(role),opts=list('.features input:checked').map(i=>i.value);
+  const title=person||'Ваше имя';
+  previewName.textContent=title;previewRole.textContent=job||'Ваша профессия';
+  $('.identity').className='identity'+(title.length>28?' long':title.length>15?' medium':'');
+  $('.samplework').textContent=mode==='paper'?'Навыки':opts.includes(wishes[1])?'Портфолио':opts.includes(wishes[0])?'Кейсы':'Проекты';
+  if(person&&job&&!complete){track('preview');complete=true}
+  draft=['Здравствуйте! Хочу заказать сайт-резюме за '+price+'.',person&&'Меня зовут '+person+'.',job&&'Профессия — '+job+'.','Оформление — '+(choice===5?'хочу обсудить':themes[choice][0])+'.',opts.length?'Хочу добавить '+opts.join(', ')+'.':'Состав разделов хочу обсудить.',clean(note),'Пример — '+urls[site]+'#demo'].filter(Boolean).join('\n');
+  $('#rd-tg').href='https://t.me/samsonov_ilya?text='+encodeURIComponent(draft.toWellFormed?draft.toWellFormed():draft);
+  status.textContent=initial;
+ }
+ $('#rd-tg').addEventListener('click',()=>track('telegram'));
+ async function copy(text,node,event){
+  try{await navigator.clipboard.writeText(text);node.textContent='Скопировано';track(event)}
+  catch{window.prompt('Скопируйте текст',text)}
+ }
+ $('#rd-copy').onclick=()=>copy(draft,status,'copy');
+ $('[data-share]').onclick=async()=>{
+  const url=urls[site]+'#demo';
+  if(navigator.share){try{await navigator.share({title:'Пример сайта-резюме',url});track('share');return}catch(e){if(e.name==='AbortError')return}}
+  await copy(url,$('#rd-shared'),'share');
+ };
+ const fromThreads=new URLSearchParams(location.search).get('utm_source')==='threads';
+ list('.swap').forEach(a=>{
+  if(fromThreads)a.search='?utm_source=threads';
+  a.onclick=()=>track('switch_example');
+ });
+ $('.fold').onclick=()=>{
+  const hide=dock.classList.toggle('mini');
+  $('.fold').setAttribute('aria-expanded',String(!hide));
+  $('.fold').setAttribute('aria-label',hide?'Развернуть панель заказа':'Свернуть панель');
+ };
+ const canvas=$('canvas'),ctx=canvas.getContext('2d'),png=$('#rd-png'),feedback=$('#rd-qrStatus');
+ function destination(raw){
+  if(/^@[A-Za-z][A-Za-z0-9_]{3,31}$/.test(raw))return 'https://t.me/'+raw.slice(1);
+  if(/^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(raw))return 'mailto:'+raw;
+  try{const u=new URL(raw);if(u.protocol==='https:'&&u.hostname.includes('.')&&!u.username&&!u.password&&u.href.length<=360)return u.href}catch{}
+  return '';
+ }
+ function draw(){
+  list('.colors button').forEach((b,i)=>selected(b,i===color));
+  const person=clean(qName),job=clean(qRole),raw=clean(contact),target=destination(raw);
+  const [,bg,ink,accent]=themes[color];
+  function rect(x,y,w,h,fill){ctx.fillStyle=fill;ctx.fillRect(x,y,w,h)}
+  function write(txt,y,size,font='Arial',weight='500'){
+   ctx.fillStyle=ink;ctx.textAlign='center';
+   do{ctx.font=weight+' '+size--+'px '+font}while(ctx.measureText(txt).width>946&&size>22);
+   ctx.fillText(txt,540,y,946);
+  }
+  rect(0,0,1080,1350,bg);
+  if(color===1)for(let y=18;y<1350;y+=36)for(let x=14+(y%72===18?0:18);x<1080;x+=36){
+   if(x>45&&x<1035&&y>44&&y<1306)continue;
+   ctx.fillStyle=ink;ctx.beginPath();ctx.arc(x,y,4.7,0,Math.PI*2);ctx.fill()
+  }
+  else{rect(65,64,950,5,accent);rect(65,1281,950,5,accent)}
+  write(person||'Ваше имя',179,86,color===1?'Georgia':'Arial',color===1?'italic':'bold');
+  write(job||(!person?'Ваша профессия':''),257,43);
+  rect(121,311,838,838,'#fff');
+  png.disabled=true;
+  if(!target){
+   feedback.textContent=raw?'Укажите @username, email или полный адрес сайта с https://':'Введите контакт для генерации кода.';
+   const corners=[[200,390],[700,390],[200,890],[700,890]];
+   for(const [x,y] of corners){rect(x,y,180,180,'#ecedf2');rect(x+28,y+28,124,124,'white')}
+   ctx.fillStyle='#414c63';ctx.font='500 43px Arial';ctx.textAlign='center';ctx.fillText('Здесь появится QR-код',540,748);return
+  }
+  try{
+   const detail={};document.dispatchEvent(new CustomEvent('resume-request-qr',{detail}));
+   const q=new detail.engine(0,0);q.addData(target);q.make();
+   const n=q.getModuleCount(),u=Math.floor(838/(n+8)),x0=Math.round(540-n*u/2),y0=Math.round(730-n*u/2);
+   q.modules.forEach((line,y)=>line.forEach((on,x)=>{if(on)rect(x0+u*x,y0+u*y,u,u,'#101525')}));
+   write(raw.length>64?'Открыть ссылку':raw,1240,41);
+   feedback.textContent=person?'Адрес перехода — '+target:'Введите имя для скачивания.';
+   png.disabled=!person;
+  }catch{feedback.textContent='Не удалось создать QR-код. Попробуйте более короткий адрес.'}
+ }
+ png.onclick=()=>{
+  if(png.disabled)return;
+  const a=document.createElement('a');a.download='contact-qr.png';a.href=canvas.toDataURL('image/png');document.body.append(a);a.click();a.remove();
+  track('download');feedback.textContent='PNG подготовлен. С этим же оформлением можно сделать сайт-резюме.';
+ };
+ for(const [a,b] of [[name,qName],[role,qRole]]){
+  a.oninput=()=>{b.value=a.value;update()};
+  b.oninput=()=>{a.value=b.value;draw();update()};
+ }
+ note.oninput=update;contact.oninput=draw;
+ function stats(){
+  const counts=totals(),box=$('#rd-counts');box.replaceChildren();
+  for(const [event,label] of Object.entries({...triggers,threads:'В том числе из Threads'})){
+   const row=document.createElement('div'),b=document.createElement('b');
+   b.textContent='Илья '+(counts['ilya_'+event]||0)+' · Дарья '+(counts['daria_'+event]||0);
+   row.append(label,b);box.append(row)
+  }
+ }
+ change=next=>{
+  const opening=!dialog.open;
+  if(!opening&&next===pane)return;
+  pane=next;
+  list('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==next);
+  list('nav button').forEach(b=>selected(b,b.dataset.view===next));
+  $('footer').hidden=next==='stats';
+  $('.send').hidden=status.hidden=next!=='make';$('.next').hidden=next==='make';
+  $('.next').textContent=next==='qr'?'Хочу сайт за '+price+' →':'Примерить дизайн →';
+  if(next==='qr'){draw();track('qr')}
+  if(next==='info')track('price');
+  if(next==='stats')stats();
+  if(next==='make'){update();if(!hasEntered){track('start');hasEntered=true}}
+  if(opening)dialog.showModal();
+  content.scrollTop=0;
+ };
+ list('[data-view]').forEach(b=>b.onclick=()=>change(b.dataset.view));
+ const close=()=>{dialog.close();if(location.hash.startsWith('#demo/'))history.replaceState(null,'','#demo')};
+ $('#rd-close').onclick=close;
+ dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+ dialog.addEventListener('keydown',e=>e.stopPropagation());
+ dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}};
+ renderDesign();
+}
+function sync(){
+ const inDemo=entry(),sub=location.hash.split('/')[1];
+ if(!inDemo&&!root)return;
+ if(inDemo&&!root)boot();
+ if(!inDemo&&(!location.hash||/^#(?:home$|welcome\/|for\/|card|studio|dasha\/)/.test(location.hash))){
+  if(dialog.open)dialog.close();root.hidden=true;return;
+ }
+ if(inDemo)root.hidden=false;
+ if(inDemo&&!entered&&sub!=='stats'){
+  entered=true;if(totals()[site+'_visit'])track('returning');track('visit');
+ }
+ if(inDemo&&sub)change(sub);
+ else if(dialog.open)dialog.close();
+}
+window.addEventListener('hashchange',sync);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync);else sync();
 })();
 </script>
 </body></html>
