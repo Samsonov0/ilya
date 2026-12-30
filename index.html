@@ -3065,6 +3065,8 @@ if(document.getElementById('is-hub'))init();else document.addEventListener('DOMC
 #is-plus .ix-themes button[aria-pressed=true]:after{content:"";width:12px;height:6px;border-left:2px solid white;border-bottom:2px solid white;transform:translateY(-2px) rotate(-45deg)}
 #ix-note{margin:12px 0;color:var(--blue);font-weight:550}
 #is-plus .ix-options>a{padding:0;background:none}
+#is-plus .ix-options>.ix-personal{width:100%;margin:4px 0 0;background:var(--soft);border:1px solid #c9d7f0}
+#is-plus .ix-options>.ix-personal:hover{background:#dce7ff}
 #is-plus .ix-switch{margin:28px 0}
 #is-plus .ix-switch a{background:#fff;border:1px solid var(--rule);flex:auto}
 #is-plus .ix-switch small{color:inherit;font-weight:500;opacity:.8;font-size:12px;letter-spacing:.03em}
@@ -4710,7 +4712,7 @@ function urlBase(){
  }catch(e){return ''}
 }
 function urlField(){
- return local?'<label class="ix-field">Адрес страницы после публикации<input id="ix-base" type="url" autocomplete="off" placeholder="https://…" spellcheck="false"></label><small>Укажите адрес самого резюме на Tilda. Он сохранится в этой вкладке.</small>':'';
+ return local?'<label class="ix-field">Адрес страницы после публикации<input id="ix-base" type="url" autocomplete="off" placeholder="https://…" spellcheck="false"></label><small>Укажите адрес опубликованного резюме. Он сохранится в этой вкладке.</small>':'';
 }
 function connectBase(update){
  if(!id('base'))return;
@@ -4837,9 +4839,15 @@ function download(blob,name){
 }
 function card(r,p,cv,edit){
  let target=p?'invite':r||'home';
+ if(p&&edit)draft={r:p.r,n:p.n,m:p.m,k:p.k};
  const back=p?(edit?'#studio':'#for/'+p.token):cv?'#resume-'+r:'#home';
- shell(back,p?(edit?'К редактору':'К обращению'):cv?'К резюме':'Все резюме','QR-визитка','<div class="ix-card"><div class="ix-portrait"><button id="ix-zoom" type="button" aria-label="Развернуть QR-визитку"><canvas id="ix-art"></canvas><i>'+ico('expand')+'</i></button>'+btn('close','Закрыть')+'</div><div class="ix-options"><div class="ix-eyebrow">Илья Самсонов</div><h1>QR-визитка</h1><label class="ix-field">Что откроется по QR-коду<select id="ix-to">'+(p?'<option value="invite">Обращение для компании</option>':'')+'<option value="home">Все направления</option>'+roles(r)+'<option value="contact">Контакт в телефоне</option></select></label>'+urlField()+'<p id="ix-explain"></p><div class="ix-themes" role="group" aria-label="Цвет визитки">'+colors.map((c,i)=>'<button type="button" style="--ic:'+c[0]+'" aria-label="'+c[4]+'" title="'+c[4]+'"></button>').join('')+'</div><div class="ix-actions">'+btn('save','Сохранить PNG','save','ix-main')+btn('share','Поделиться','share')+'</div><div class="ix-actions">'+btn('copy','Копировать ссылку','link')+btn('vcard','Сохранить контакт')+'</div>'+feedback()+(local?a('#studio','Ссылка для компании','open'):'')+'</div></div>');
+ shell(back,p?(edit?'К редактору':'К обращению'):cv?'К резюме':'Все резюме','QR-визитка','<div class="ix-card"><div class="ix-portrait"><button id="ix-zoom" type="button" aria-label="Развернуть QR-визитку"><canvas id="ix-art"></canvas><i>'+ico('expand')+'</i></button>'+btn('close','Закрыть')+'</div><div class="ix-options"><div class="ix-eyebrow">Илья Самсонов</div><h1>QR-визитка</h1><label class="ix-field">Что откроется по QR-коду<select id="ix-to">'+(p?'<option value="invite">Обращение для компании</option>':'')+'<option value="home">Все направления</option>'+roles(r)+'<option value="contact">Контакт в телефоне</option></select></label>'+a('#studio',p?'Изменить QR для компании':'Создать QR для компании','qr','ix-personal')+urlField()+'<p id="ix-explain"></p><div class="ix-themes" role="group" aria-label="Цвет визитки">'+colors.map((c,i)=>'<button type="button" style="--ic:'+c[0]+'" aria-label="'+c[4]+'" title="'+c[4]+'"></button>').join('')+'</div><div class="ix-actions">'+btn('save','Сохранить PNG','save','ix-main')+btn('share','Поделиться','share')+'</div><div class="ix-actions">'+btn('copy','Копировать ссылку','link')+btn('vcard','Сохранить контакт')+'</div>' +feedback()+'</div></div>');
  const canvas=id('art'),to=id('to');
+ $('.ix-personal').onclick=()=>{
+  const role=keys.includes(to.value)?to.value:(p?.r||r||draft?.r||current());
+  const prev=p||draft;
+  draft={r:role,n:prev?.n||'',m:prev?.m||'',k:prev?.r===role?prev.k:cases[first[role]][0]};
+ };
  to.value=target;
  let url='',file,actual='';
  function update(){
