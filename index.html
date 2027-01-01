@@ -5937,13 +5937,11 @@ html:has(#rd dialog[open]){overflow:hidden}
 @media(max-width:365px){#rd .dock .author{max-width:82px;font-size:12px}#rd .dock .start{padding:6px;font-size:12px}#rd .dock{gap:2px}}
 </style>
 <style>#is-plus .cv-guide{display:grid;gap:7px;margin:20px 0 0}
-#is-plus .cv-guide a{justify-content:flex-start;gap:13px;text-align:left;padding:10px 15px;line-height:1.3;border-radius:14px}
+#is-plus .cv-guide a{justify-content:flex-start;gap:13px;text-align:left;padding:12px 16px;line-height:1.3;border-radius:14px;box-shadow:inset 0 0 0 1px #234dca1a}
 #is-plus .cv-guide a span{flex:1}
 #is-plus .cv-guide small{display:block;color:#415977;font-size:13px;font-weight:400;margin-top:2px;line-height:1.32}
 #is-plus .cv-guide .ix-main small{color:white}
 #is-plus .cv-guide a:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg);margin-right:4px;flex:none}
-#is-plus .cv-guide a:hover{box-shadow:0 0 0 2px #678fff}
-#is-plus .cv-guide a:not(.ix-main){background:#eaf1ff}
 #is-plus .cv-help{margin:12px 0 16px;font-size:14px;color:var(--sub)}
 #is-plus .cv-help summary{color:#204aba;cursor:pointer;font-weight:600;padding:6px 0}
 #is-plus .cv-help small{margin:6px 0 10px}
@@ -5958,12 +5956,11 @@ html:has(#rd dialog[open]){overflow:hidden}
 #cv-prompt button:focus-visible{outline:2px solid #204fda}
 #cv-prompt>div{flex:none}
 #qr-welcome-guide{display:block;color:#435778;font-size:14px;line-height:1.45;margin:12px auto 16px;max-width:38ch;text-align:inherit}
-@media(max-width:740px){#cv-prompt{font-size:13px;gap:6px;padding:9px 12px;text-align:center}#cv-prompt button{min-height:37px}#is-plus .cv-guide a{gap:9px;padding:11px}}
+@media(max-width:740px){#cv-prompt{font-size:13px;gap:6px;padding:9px 12px;text-align:center}#cv-prompt button{min-height:37px}}
 @media print{#cv-prompt,.cv-help{display:none!important}}
 #is-plus .ix-intro h1{font-size:clamp(34px,3.8vw,50px);line-height:1.09}
 #is-plus .ix-intro h2{margin:24px 0 0;font-size:23px;letter-spacing:-.03em}
 #is-plus .ix-intro h2+p{margin:8px 0 0;font-size:16px}
-#is-plus .cv-guide a{padding:12px 16px;box-shadow:inset 0 0 0 1px #234dca1a}
 #is-plus .cv-guide a b{font-size:16px;font-weight:650}
 #is-plus .cv-guide a:not(.ix-main){background:#f9fbff}
 #is-plus .cv-guide a:hover{box-shadow:inset 0 0 0 2px #769bff}
@@ -5986,9 +5983,15 @@ html:has(#rd dialog[open]){overflow:hidden}
  #is-plus .ix-intro h1{font-size:clamp(27px,8vw,34px)}
  #is-plus #ix-msg{line-height:1.4;margin:11px 0}
  #is-plus .cv-guide{margin-top:16px}
- #is-plus .cv-guide a{padding:10px 12px}
+ #is-plus .cv-guide a{gap:9px;padding:10px 12px}
  #is-plus .cv-guide a b{font-size:15px}
  #qr-welcome #qr-welcome-guide{font-size:14px;margin:12px 0;padding:10px 12px}
+}
+@media(max-width:360px) and (max-height:620px){
+ #is-plus main:has(.cv-guide){padding-top:12px}
+ #is-plus .cv-guide{gap:6px;margin-top:12px}
+ #is-plus .cv-guide a{padding:8px 10px;gap:7px}
+ #is-plus #ix-msg{margin:8px 0}
 }
 @media(max-height:700px){#qr-welcome .qw-art{height:80px}#qr-welcome .qw-paper{padding-block:18px}}
 @media(max-height:575px){#qr-welcome .qw-art{display:none}}
