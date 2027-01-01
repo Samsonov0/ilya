@@ -6018,7 +6018,7 @@ async function emit(action,state){
  const code=state.person?await cvCode(state.person.t):'Общая';
  if(choice()!=='yes')return;
  const event=['cv2',code||'Без кода',state.role,state.example,state.page,source,action].join('|');
- const body=new URLSearchParams({'entry.464816307':event,'entry.1079024579':'ilya','entry.1544511996':source==='Threads'?'threads':'direct'});
+ const body=new URLSearchParams({'entry.464816307':'__other_option__','entry.464816307.other_option_response':event,'entry.1079024579':'ilya','entry.1544511996':source==='Threads'?'threads':'direct'});
  try{await fetch(endpoint,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body})}catch{}
 }
 function sync(){
