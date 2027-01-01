@@ -4822,7 +4822,7 @@ function guideResume(p){
  example.textContent='Открыть кейс «'+project[2]+'» →';
  cv.querySelector('.is-profile').append(example);
  const ctrl=new AbortController(),opts={signal:ctrl.signal};
- let tip=null,target=null,step=0,frame=0;
+ let tip=null,target=null,step=0,frame=0,visibleSince=0;
  function clear(){
   if(!tip)return;
   target.classList.remove('cv-lit');
@@ -4853,13 +4853,27 @@ function guideResume(p){
   tip.querySelector('.cv-skip').onclick=()=>finish(true);
   if(first)tip.querySelector('.cv-next').onclick=()=>toChat(true);
  }
+ // A fast swipe can skip the contact button entirely. Keep that step in the toolbar.
+ function quickChat(){
+  clear();step=2;
+  tip=document.createElement('div');
+  tip.className='cv-coach cv-quick';
+  tip.setAttribute('role','note');
+  tip.innerHTML='<span class="cv-count">2 / 2</span><a target="_blank" rel="noopener noreferrer">Написать мне в Telegram ↗</a><button type="button" aria-label="Закрыть подсказки">×</button>';
+  target=tip.querySelector('a');
+  target.href=chat.href;
+  target.addEventListener('click',()=>queueMicrotask(()=>finish()),opts);
+  tip.querySelector('button').onclick=()=>{finish();pdf.focus({preventScroll:true})};
+  bar.append(tip);
+ }
  function toChat(manual){
   if(step!==1||ctrl.signal.aborted)return;
-  const rect=actions.getBoundingClientRect();
-  const footer=cv.querySelector('.is-contacts a[href^="https://t.me/"]');
-  const useFooter=!manual&&rect.bottom<bar.getBoundingClientRect().bottom&&footer;
-  const button=useFooter?footer:chat,anchor=useFooter?footer.parentElement:actions;
-  show(2,button,anchor);
+  if(!manual&&chat.getBoundingClientRect().top<bar.getBoundingClientRect().bottom+100){
+   quickChat();return;
+  }
+  const button=chat;
+  show(2,chat,actions);
+  if(manual)visibleSince=-1;
   if(manual){
    button.focus({preventScroll:true});
    const b=button.getBoundingClientRect(),t=tip.getBoundingClientRect();
@@ -4870,12 +4884,21 @@ function guideResume(p){
  }
  function advance(){
   frame=0;
-  if(step!==1||tip.contains(document.activeElement))return;
-  const b=actions.getBoundingClientRect(),head=bar.getBoundingClientRect().bottom;
-  if(tip.getBoundingClientRect().bottom<=head+8&&b.top<innerHeight-42)toChat(false);
+  if(!tip||tip.contains(document.activeElement))return;
+  const b=chat.getBoundingClientRect(),head=bar.getBoundingClientRect().bottom;
+  if(step===1){
+   if(tip.getBoundingClientRect().bottom<=head+8&&b.top<innerHeight-42)toChat(false);
+  }else if(target!==chat){
+   if(b.top>head+60)finish();
+  }else if(visibleSince!==-1){
+   const now=performance.now();
+   if(visibleSince&&now-visibleSince>1400){visibleSince=-1;return}
+   if(b.top<head){quickChat();return}
+   if(!visibleSince&&b.bottom<=innerHeight)visibleSince=now;
+  }
  }
  show(1,pdf);
- window.addEventListener('scroll',()=>{if(step===1&&!frame)frame=requestAnimationFrame(advance)},{...opts,passive:true});
+ window.addEventListener('scroll',()=>{if(visibleSince!==-1&&!frame)frame=requestAnimationFrame(advance)},{...opts,passive:true});
  window.addEventListener('keydown',e=>{if(e.key==='Escape')finish(tip?.contains(document.activeElement))},opts);
  pdf.addEventListener('click',()=>{if(step===1)toChat(false)},opts);
  cv.addEventListener('click',e=>{if(e.target.closest('a[href^="https://t.me/"],a[href^="tel:"],a[href^="mailto:"]'))finish()},opts);
@@ -6072,6 +6095,11 @@ html:has(#rd dialog[open]){overflow:hidden}
 #iscv .is-actions .is-first:has(.cv-channel){display:grid;grid-template-columns:auto auto;gap:2px 9px;justify-content:center;align-content:center}
 #iscv .is-actions .is-first:has(.cv-channel) svg{grid-row:1/3;align-self:center}
 #iscv .is-actions .cv-channel{grid-column:2;font:400 13px/1.3 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:inherit}
+#is-hub .ih-back .cv-quick{width:fit-content;max-width:96%;margin:0 auto 9px;display:flex;align-items:center;gap:8px;padding:2px 6px 2px 10px;border-radius:12px;background:#163eb4;color:#fff;box-shadow:0 3px 8px #17337120}
+#is-hub .cv-quick .cv-count{font-size:11px;background:#ffffff25;border-radius:6px;padding:3px 6px}
+#is-hub .cv-quick a{min-height:38px;font-weight:600;color:white!important}
+#is-hub .cv-quick button{width:36px;height:36px;font-size:22px}
+#is-hub .cv-quick a:hover{text-decoration:underline!important}
 </style>
 <script>
 async function cvCode(token){
