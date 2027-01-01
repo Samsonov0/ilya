@@ -4791,7 +4791,7 @@ function interactive(num){
  }
 }
 
-const paths={qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v3m-7 4h3m4 0h-.1',cases:'M2 7h20v13H2zM8 7V4h8v3M2 12q10 4 20 0m-10 1v3',back:'M21 12H3m8-8-8 8 8 8',open:'M5 19 19 5M6 5h13v13',share:'M12 15V2m-5 5 5-5 5 5M5 11H3v10h18V11h-2',save:'M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5',expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',link:'M10 14l4-4m-5-1 4-4a4.25 4.25 0 0 1 6 6l-4 4m0 0-4 4a4.25 4.25 0 0 1-6-6l4-4'};
+const paths={chat:'M21 3 3 10l7 3 3 7 8-17ZM10 13l5-5',doc:'M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6',qr:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v3m-7 4h3m4 0h-.1',cases:'M2 7h20v13H2zM8 7V4h8v3M2 12q10 4 20 0m-10 1v3',back:'M21 12H3m8-8-8 8 8 8',open:'M5 19 19 5M6 5h13v13',share:'M12 15V2m-5 5 5-5 5 5M5 11H3v10h18V11h-2',save:'M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5',expand:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6',link:'M10 14l4-4m-5-1 4-4a4.25 4.25 0 0 1 6 6l-4 4m0 0-4 4a4.25 4.25 0 0 1-6-6l4-4'};
 const ico=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
 const logo=hub.querySelector('.ih-person svg').outerHTML;
 const $=s=>root.querySelector(s),id=s=>$('#ix-'+s),btn=(k,t,icon='',c='')=>'<button type="button" class="'+c+'" id="ix-'+k+'">'+(icon?ico(icon):'')+t+'</button>';
@@ -4807,6 +4807,12 @@ function sync(){
  ret.dataset.origin=p?'#for/'+p.token:'';
  ret.lastChild.nodeValue=p?'К обращению':'К выбору резюме';
  hub.querySelector('.ih-pdf').href=fileFor(r);
+ const inviteButton=hub.querySelector('.ih-detail .is-actions .is-first');
+ if(inviteButton){
+  const hint=inviteButton.querySelector('.cv-channel');
+  if(p&&!hint)inviteButton.insertAdjacentHTML('beforeend','<small class="cv-channel">Написать в Telegram</small>');
+  else if(!p&&hint)hint.remove();
+ }
  hub.querySelectorAll('.ix-launch a').forEach(el=>{
   const card=el.classList.contains('ix-qr'),inside=!!el.closest('.ih-back');
   el.href=(card?'#card/':'#cases/')+r+(card?'':'/'+cases[first[r]][0])+(inside&&inCV?'/cv':'');
@@ -4867,7 +4873,12 @@ function shell(back,label,title,html,top=''){
 
 function invite(p){
  const ix=cases.findIndex(c=>c[0]===p.k),c=cases[ix];
- shell(cvURL(p.r,p),'К резюме',titles[p.r],'<div class="ix-intro"><div><div class="ix-eyebrow">Личное резюме · Калининград</div><h1>Здравствуйте, команда <span id="ix-name"></span>!</h1><p id="ix-msg"></p><h2>Я Илья Самсонов</h2><strong>'+titles[p.r]+'</strong><p>'+profiles[p.r]+'</p><nav class="cv-guide" aria-label="Действия с резюме"><a class="ix-main" href="'+cvURL(p.r,p)+'" aria-label="Открыть резюме">'+ico('cases')+'<span>Открыть резюме<small>Опыт, навыки и контакты</small></span></a><a href="'+interview+'" target="_blank" rel="noopener noreferrer" aria-label="Пригласить на собеседование">'+ico('open')+'<span>Пригласить на собеседование<small>Напишите мне в Telegram</small></span></a><a href="'+fileFor(p.r)+'" download aria-label="Скачать PDF">'+ico('save')+'<span>Скачать PDF<small>Одна страница А4 для чёрно-белой печати</small></span></a></nav></div><aside><a class="ix-highlight" href="#cases/'+p.r+'/'+p.k+'/for/'+p.token+'"><span>'+c[1]+ico('open')+'</span><b>'+c[3]+'</b><strong>'+c[5]+'</strong><small>'+c[6]+'</small><em>Открыть интерактивный кейс →</em></a>'+a('#card/for/'+p.token,'Поделиться визиткой','qr')+'</aside></div>');
+ shell(cvURL(p.r,p),'К резюме',titles[p.r],'<div class="ix-intro"><div><div class="ix-eyebrow">Резюме · '+titles[p.r]+'</div><h1>Здравствуйте, команда <span id="ix-name"></span>!</h1><p id="ix-msg"></p>'+
+ '<nav class="cv-guide" aria-label="Действия с резюме">'+
+ '<a class="ix-main" href="'+cvURL(p.r,p)+'" aria-labelledby="cv-open" aria-describedby="cv-open-tip">'+ico('doc')+'<span><b id="cv-open">Открыть резюме</b><small id="cv-open-tip">Посмотрите опыт и проекты на сайте</small></span></a>'+
+ '<a href="'+fileFor(p.r)+'" download aria-labelledby="cv-save" aria-describedby="cv-save-tip">'+ico('save')+'<span><b id="cv-save">Скачать PDF</b><small id="cv-save-tip">Сохраните резюме для печати на А4</small></span></a>'+
+ '<a href="'+interview+'" target="_blank" rel="noopener noreferrer" aria-labelledby="cv-chat" aria-describedby="cv-chat-tip">'+ico('chat')+'<span><b id="cv-chat">Написать мне в Telegram</b><small id="cv-chat-tip">Откроется чат с @samsonov_ilya</small></span></a>'+
+ '</nav><h2>Коротко обо мне</h2><p>'+profiles[p.r]+'</p></div><aside><a class="ix-highlight" href="#cases/'+p.r+'/'+p.k+'/for/'+p.token+'"><span>'+c[1]+ico('open')+'</span><b>'+c[3]+'</b><strong>'+c[5]+'</strong><small>'+c[6]+'</small><em>Открыть интерактивный кейс →</em></a>'+a('#card/for/'+p.token,'Поделиться визиткой','qr')+'</aside></div>');
  id('name').textContent=p.n;
  id('msg').textContent=p.m;id('msg').hidden=!p.m;
 }
@@ -5626,7 +5637,7 @@ html:has(#qr-welcome[open]){overflow:hidden}
   }catch(e){return}
   if(document.getElementById('qr-welcome'))return;
   const dialog=document.createElement('dialog');dialog.id='qr-welcome';dialog.setAttribute('aria-labelledby','qr-welcome-title');
-  dialog.setAttribute('aria-describedby','qr-welcome-note qr-welcome-author');
+  dialog.setAttribute('aria-describedby','qr-welcome-note qr-welcome-author qr-welcome-guide');
   dialog.innerHTML=`
     <div class="qw-art" aria-hidden="true"><svg viewBox="0 0 470 168" fill="none" xmlns="http://www.w3.org/2000/svg">
  <defs>
@@ -5651,8 +5662,10 @@ html:has(#qr-welcome[open]){overflow:hidden}
     <div class="qw-paper">
       <div id="qr-welcome-author">Илья Самсонов</div>
       <h2 id="qr-welcome-title"></h2>
-      <p id="qr-welcome-note"></p><small id="qr-welcome-guide">Выберите направление и откройте резюме. Кнопка «Пригласить на собеседование» откроет Telegram. «Скачать PDF» — вверху страницы.</small>
+      <p id="qr-welcome-note"></p>
+      <div id="qr-welcome-guide">Выберите направление и нажмите <b>«Открыть резюме»</b>. Вверху резюме нажмите <b>«Скачать PDF»</b>, чтобы сохранить файл.</div>
       <button type="button" class="qw-go" autofocus>Познакомиться<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      <a class="cv-write" href="https://t.me/samsonov_ilya" target="_blank" rel="noopener noreferrer">Написать мне в Telegram ↗</a>
     </div>
     <button class="qw-close" type="button" aria-label="Пропустить приветствие" title="Пропустить приветствие"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>`;
   const org=data[2].trim(), title=dialog.querySelector('h2');
@@ -5947,6 +5960,47 @@ html:has(#rd dialog[open]){overflow:hidden}
 #qr-welcome-guide{display:block;color:#435778;font-size:14px;line-height:1.45;margin:12px auto 16px;max-width:38ch;text-align:inherit}
 @media(max-width:740px){#cv-prompt{font-size:13px;gap:6px;padding:9px 12px;text-align:center}#cv-prompt button{min-height:37px}#is-plus .cv-guide a{gap:9px;padding:11px}}
 @media print{#cv-prompt,.cv-help{display:none!important}}
+#is-plus .ix-intro h1{font-size:clamp(34px,3.8vw,50px);line-height:1.09}
+#is-plus .ix-intro h2{margin:24px 0 0;font-size:23px;letter-spacing:-.03em}
+#is-plus .ix-intro h2+p{margin:8px 0 0;font-size:16px}
+#is-plus .cv-guide a{padding:12px 16px;box-shadow:inset 0 0 0 1px #234dca1a}
+#is-plus .cv-guide a b{font-size:16px;font-weight:650}
+#is-plus .cv-guide a:not(.ix-main){background:#f9fbff}
+#is-plus .cv-guide a:hover{box-shadow:inset 0 0 0 2px #769bff}
+#is-plus .cv-guide a:active{transform:scale(.99)}
+#is-plus .cv-guide a[download]:after{transform:rotate(135deg);margin-bottom:5px}
+#is-plus .cv-guide a[target]:after{transform:none}
+#is-plus header:has(+main .cv-guide){min-height:62px;flex-direction:row-reverse}
+#is-plus header:has(+main .cv-guide) a{flex-direction:row-reverse}
+#is-plus header:has(+main .cv-guide) a svg{transform:rotate(180deg)}
+#is-plus main:has(.cv-guide){padding-top:clamp(20px,4vh,40px)}
+#qr-welcome #qr-welcome-guide{font-size:15px;margin-top:16px;text-align:left;background:#f1f5ff;padding:13px 15px;border-radius:14px;max-width:none}
+#qr-welcome-guide b{color:#193887;font-weight:600}
+#qr-welcome .qw-go{margin-top:16px}
+#qr-welcome .cv-write{display:flex;align-items:center;justify-content:center;min-height:44px;margin:6px auto -12px;color:var(--accent);font-size:15px;font-weight:600;text-decoration:none}
+#qr-welcome .cv-write:hover{text-decoration:underline}
+#qr-welcome .cv-write:focus-visible{outline:2px solid var(--accent)}
+@media(max-width:740px){
+ #is-plus header:has(+main .cv-guide){min-height:52px}
+ #is-plus .ix-intro .ix-eyebrow{font-size:12px;letter-spacing:.03em;margin-bottom:8px}
+ #is-plus .ix-intro h1{font-size:clamp(27px,8vw,34px)}
+ #is-plus #ix-msg{line-height:1.4;margin:11px 0}
+ #is-plus .cv-guide{margin-top:16px}
+ #is-plus .cv-guide a{padding:10px 12px}
+ #is-plus .cv-guide a b{font-size:15px}
+ #qr-welcome #qr-welcome-guide{font-size:14px;margin:12px 0;padding:10px 12px}
+}
+@media(max-height:700px){#qr-welcome .qw-art{height:80px}#qr-welcome .qw-paper{padding-block:18px}}
+@media(max-height:575px){#qr-welcome .qw-art{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ #is-plus .cv-guide a{animation:cv-appear .36s ease-out backwards}
+ #is-plus .cv-guide a:nth-child(2){animation-delay:.07s}
+ #is-plus .cv-guide a:nth-child(3){animation-delay:.14s}
+ @keyframes cv-appear{from{opacity:0;transform:translateY(7px)}}
+}
+#iscv .is-actions .is-first:has(.cv-channel){display:grid;grid-template-columns:auto auto;gap:2px 9px;justify-content:center;align-content:center}
+#iscv .is-actions .is-first:has(.cv-channel) svg{grid-row:1/3;align-self:center}
+#iscv .is-actions .cv-channel{grid-column:2;font:400 13px/1.3 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:inherit}
 </style>
 <script>
 async function cvCode(token){
