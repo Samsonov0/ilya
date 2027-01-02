@@ -394,6 +394,11 @@
  #iscv .is-emblem,#iscv .is-chart,#iscv .is-progress{display:none!important}
 }
 </style>
+<script>
+const cvDefaultMessage='Меня зовут Илья. Возможно, мы с вами будущие коллеги. Давайте знакомиться!';
+function cvHello(message){return message===cvDefaultMessage?'Привет':'Здравствуйте'}
+function cvCompany(name){return name.startsWith('«')&&name.endsWith('»')?name:'«'+name+'»'}
+</script>
 <aside id="cv-prompt" aria-label="Статистика резюме" hidden><span>Разрешить отправку просмотров, нажатий и кода ссылки в Google Таблицу? <a href="legal.html#analytics" target="_blank" rel="noopener noreferrer">Подробнее</a></span><div><button type="button" data-cv-choice="no">Отказаться</button><button type="button" data-cv-choice="yes">Разрешить</button></div></aside>
 <div id="is-hub" lang="ru">
 <svg xmlns="http://www.w3.org/2000/svg" class="ih-symbols" width="0" height="0" aria-hidden="true"><defs><g id="m0g0"><defs><linearGradient id="m0ihaa" x2=".8" y2="1"><stop offset="0" stop-color="#c4fcff"/><stop offset="0.33" stop-color="#648dff"/><stop offset="0.67" stop-color="#1736dc"/><stop offset="1" stop-color="#142097"/></linearGradient><linearGradient id="m0ihab" x2=".8" y2="1"><stop offset="0" stop-color="#f6ffff"/><stop offset="0.33" stop-color="#79eaff"/><stop offset="0.67" stop-color="#3971ff"/><stop offset="1" stop-color="#263ad9"/></linearGradient><linearGradient id="m0ihac" x2=".8" y2="1"><stop offset="0" stop-color="#feffff"/><stop offset="0.5" stop-color="#e0eeff"/><stop offset="1" stop-color="#699eff"/></linearGradient></defs>
@@ -4973,40 +4978,49 @@ function shell(back,label,title,html,top=''){
 function invite(p){
  const c=cases.find(item=>item[0]===p.k);
  shell(cvURL(p.r,p),'К резюме',titles[p.r],'<div class="ix-intro cv-invite"><div><div class="ix-eyebrow">'+titles[p.r]+'</div>'+
- '<h1>Здравствуйте, команда <span id="ix-name"></span>!</h1><p id="ix-msg"></p>'+
+ '<h1>'+cvHello(p.m)+', команда <span id="ix-name"></span>!</h1><p id="ix-msg"></p>'+
  '<a class="ix-main cv-entry" href="'+cvURL(p.r,p)+'">Открыть резюме'+ico('back')+'</a></div>'+
  '<aside class="ix-highlight"><span>Кейс в резюме · '+c[1]+'</span><b>'+c[3]+'</b><strong>'+c[5]+'</strong><small>'+c[6]+'</small></aside></div>');
  $('header a').remove();
- id('name').textContent=p.n;
+ id('name').textContent=p.m===cvDefaultMessage?cvCompany(p.n):p.n;
  id('msg').textContent=p.m||profiles[p.r];
 }
 function studio(){
  const d=draft||{r:current(),n:'',m:'',k:cases[first[current()]][0]};
- shell('#home','Все резюме','Персональная ссылка','<div class="ix-heading"><div class="ix-eyebrow">Для отклика</div><h1>Персональная ссылка</h1></div><div class="ix-studio"><div class="ix-paper"><label class="ix-field">Название компании<input id="ix-org" placeholder="Например, Север" maxlength="48"></label><label class="ix-field">Что откроется по ссылке<select id="ix-role"><option value="home" '+(d.r==='home'?'selected':'')+'>Главная страница · все направления</option>'+roles(d.r)+'</select></label><label id="ix-pick-box" class="ix-field">Кейс для компании<select id="ix-pick">'+cases.map(c=>'<option value="'+c[0]+'">'+c[1]+' · '+c[2]+'</option>').join('')+'</select></label><label class="ix-field">Пара строк для команды · до 100 знаков<textarea rows="3" maxlength="100" id="ix-message" placeholder="Например, готов обсудить интеграцию вашей платформы с площадками вакансий."></textarea></label><details class="cv-help"><summary>Что написать команде?</summary><small>Выберите одну задачу из вакансии и покажите, как уже решали похожую. Подберите кейс об этом же. Приветствие и компания появятся автоматически.</small><small id="cv-example"></small></details><label id="ix-home-toggle" style="display:flex;align-items:center;gap:10px;margin:12px 0;font-size:14px"><input style="width:20px;height:20px;flex:none;margin:0" type="checkbox" id="ix-welcome" checked>Показать приветствие при открытии</label>'+urlField()+'</div><div><div class="ix-highlight"><span>Предпросмотр</span><b id="ix-greet"></b><p id="ix-line"></p><strong id="ix-position"></strong><small id="ix-case"></small></div><div class="ix-actions">'+btn('preview','Открыть','open')+btn('copy','Копировать ссылку','link','ix-main')+btn('card','QR-визитка','qr')+'</div>'+feedback()+'<small class="cv-linkrow">Код в статистике · <span id="cv-link"></span></small><details class="cv-help"><summary>Найти код ранее отправленной ссылки</summary><label class="ix-field">Вставьте персональную ссылку<input type="url" autocomplete="off" spellcheck="false" id="cv-paste" placeholder="https://samsonov0.github.io/ilya/#for/…"></label><output id="cv-found" aria-live="polite"></output><small>Код одинаков для ссылок с тем же направлением, кейсом, компанией и текстом. Сохраните его рядом с вакансией. Проверка выполняется в браузере.</small></details><small>Текст хранится в самой ссылке. Его может прочитать и изменить любой, у кого она есть. Не указывайте конфиденциальные данные.</small></div></div>');
+ shell('#home','Все резюме','Персональная ссылка','<div class="ix-heading"><div class="ix-eyebrow">Для отклика</div><h1>Персональная ссылка</h1></div><div class="ix-studio"><div class="ix-paper"><label class="ix-field">Название компании<input id="ix-org" placeholder="Например, Север" maxlength="48"></label><label class="ix-field">Что откроется по ссылке<select id="ix-role"><option value="home" '+(d.r==='home'?'selected':'')+'>Главная страница · все направления</option>'+roles(d.r)+'</select></label><label id="ix-pick-box" class="ix-field">Кейс для компании<select id="ix-pick">'+cases.map(c=>'<option value="'+c[0]+'">'+c[1]+' · '+c[2]+'</option>').join('')+'</select></label><div id="ix-writing"><label class="cv-custom"><input type="checkbox" id="ix-custom" aria-controls="ix-editor" autocomplete="off">Написать своё обращение</label><div id="ix-editor" hidden><label class="ix-field">Текст обращения · до 100 знаков<textarea rows="3" maxlength="100" id="ix-message" placeholder="Например, готов обсудить интеграцию вашей платформы с площадками вакансий."></textarea></label><details class="cv-help"><summary>Что написать команде?</summary><small>Выберите одну задачу из вакансии и покажите, как уже решали похожую. Подберите кейс об этом же. Приветствие и компания появятся автоматически.</small><small id="cv-example"></small></details></div></div><label id="ix-home-toggle" style="display:flex;align-items:center;gap:10px;margin:12px 0;font-size:14px"><input style="width:20px;height:20px;flex:none;margin:0" type="checkbox" id="ix-welcome" checked>Показать приветствие при открытии</label>'+urlField()+'</div><div><div class="ix-highlight"><span>Предпросмотр</span><b id="ix-greet"></b><p id="ix-line"></p><strong id="ix-position"></strong><small id="ix-case"></small></div><div class="ix-actions">'+btn('preview','Открыть','open')+btn('copy','Копировать ссылку','link','ix-main')+btn('card','QR-визитка','qr')+'</div>'+feedback()+'<small class="cv-linkrow">Код в статистике · <span id="cv-link"></span></small><details class="cv-help"><summary>Найти код ранее отправленной ссылки</summary><label class="ix-field">Вставьте персональную ссылку<input type="url" autocomplete="off" spellcheck="false" id="cv-paste" placeholder="https://samsonov0.github.io/ilya/#for/…"></label><output id="cv-found" aria-live="polite"></output><small>Код одинаков для ссылок с тем же направлением, кейсом, компанией и текстом. Сохраните его рядом с вакансией. Проверка выполняется в браузере.</small></details><small>Текст хранится в самой ссылке. Его может прочитать и изменить любой, у кого она есть. Не указывайте конфиденциальные данные.</small></div></div>');
  function filterCases(role,selected){
  const options=trackCases[role]||trackCases.ai;
  id('pick').innerHTML=options.map(i=>'<option value="'+cases[i][0]+'">'+cases[i][1]+' · '+cases[i][2]+'</option>').join('');
  if(options.some(i=>cases[i][0]===selected))id('pick').value=selected;
  }
  filterCases(d.r,d.k);
- id('org').value=d.n;id('message').value=d.m;id('welcome').checked=d.k!=='plain';
+ id('org').value=d.n;const custom=id('custom'),message=id('message');
+ custom.checked=d.custom??(!!d.m&&d.m!==cvDefaultMessage);
+ message.value=d.text??(custom.checked?d.m:'');
+ id('welcome').checked=d.k!=='plain';
  function update(){
- const r=id('role').value,home=r==='home',k=home?(id('welcome').checked?'welcome':'plain'):id('pick').value,n=clean(id('org').value),m=clean(id('message').value);
- const token=encode(JSON.stringify([r,k,n,m])),dest=home?(k==='welcome'?'welcome/'+token:'home'):'for/'+token;draft={r,k,n,m};
+ const r=id('role').value,home=r==='home',k=home?(id('welcome').checked?'welcome':'plain'):id('pick').value,n=clean(id('org').value);
+ const plain=k==='plain',manual=custom.checked&&!plain;
+ id('writing').hidden=plain;
+ id('editor').hidden=!manual;
+ message.disabled=!manual;
+ const m=plain?'':manual?clean(message.value):cvDefaultMessage;
+ const token=encode(JSON.stringify([r,k,n,m])),dest=home?(k==='welcome'?'welcome/'+token:'home'):'for/'+token;draft={r,k,n,m,custom:custom.checked,text:message.value};
  id('pick-box').hidden=home;id('home-toggle').hidden=!home;
- id('greet').textContent=home&&k==='plain'?'Главная страница':n?'Здравствуйте, команда «'+n+'»!':'Здравствуйте!';
+ id('greet').textContent=home&&k==='plain'?'Главная страница':cvHello(m)+(n?', команда '+(home||m===cvDefaultMessage?cvCompany(n):n)+'!':'!');
  id('line').textContent=m;id('line').hidden=!m||(home&&k==='plain');
  id('position').textContent=home?'Все направления':titles[r];id('case').textContent=home?(k==='welcome'?'Приветствие перед просмотром':'Без приветствия'):cases.find(c=>c[0]===k)[3];
- const valid=home||!!n;
+ const problem=!home&&!n?'Введите название компании.':manual&&!m?'Введите текст обращения или снимите флажок.':'';
+ const valid=!problem;
  const samples={sales:'Вам важен холодный поиск. За три месяца я назначил 60 встреч и провёл 24 демонстрации.',python:'Для вашей интеграции пригодится мой опыт подключения шести площадок вакансий по API.',analyst:'В HR Rocket я сопоставил поля шести площадок и описал правила синхронизации вакансий.',support:'В ArtVision я нашёл медленные SQL-запросы и сократил время их выполнения с 20 до 3 секунд.',ai:'Для вашего ИИ-сервиса покажу, как проверяю формат ответа модели до показа пользователю.',home:'Собрал примеры задач, которые решал в разработке и на встречах с клиентами.'};
  document.getElementById('cv-example').textContent=samples[r];
  id('message').placeholder=samples[r];
  const label=document.getElementById('cv-link');
- label.dataset.dest=dest;label.textContent=!valid?'укажите компанию':k==='plain'?'общая ссылка':'…';
+ label.dataset.dest=dest;label.textContent=!valid?'—':k==='plain'?'общая ссылка':'…';
  if(valid&&k!=='plain')cvCode(token).then(code=>{if(label.dataset.dest===dest)label.textContent=code||'недоступен'});
  id('preview').disabled=!valid;id('copy').disabled=id('card').disabled=!valid||!urlBase();
  id('fallback').hidden=true;
- note(!valid?'Введите название компании.':!urlBase()?'Для ссылки и QR укажите адрес опубликованной страницы.':'');
+ note(!valid?problem:!urlBase()?'Для ссылки и QR укажите адрес опубликованной страницы.':'');
  id('preview').onclick=()=>location.hash=dest;
  id('copy').onclick=()=>copy(urlBase()+'#'+dest);
  id('card').onclick=()=>location.hash='card/for/'+token+'/edit';
@@ -5021,7 +5035,7 @@ function studio(){
   }catch{found.textContent='Нужна персональная ссылка Ильи.'}
  };
  id('role').onchange=()=>{filterCases(id('role').value);update()};
- id('welcome').onchange=update;
+ id('welcome').onchange=custom.onchange=update;
  id('pick').onchange=id('org').oninput=id('message').oninput=update;
  connectBase(update);update();
 }
@@ -5106,7 +5120,7 @@ function download(blob,name){
 }
 function card(r,p,cv,edit){
  let target=p?'invite':r||'home';
- if(p&&edit)draft={r:p.r,n:p.n,m:p.m,k:p.k};
+ if(p&&edit&&(!draft||draft.r!==p.r||draft.k!==p.k||draft.n!==p.n||draft.m!==p.m))draft={r:p.r,n:p.n,m:p.m,k:p.k};
  const back=p?(edit?'#studio':p.r==='home'?'#home':'#for/'+p.token):cv?'#resume-'+r:'#home';
  shell(back,p?(edit?'К редактору':'К обращению'):cv?'К резюме':'Все резюме','QR-визитка','<div class="ix-card"><div class="ix-portrait"><button id="ix-zoom" type="button" aria-label="Развернуть QR-визитку"><canvas id="ix-art"></canvas><i>'+ico('expand')+'</i></button>'+btn('close','Закрыть')+'</div><div class="ix-options"><div class="ix-eyebrow">Илья Самсонов</div><h1>QR-визитка</h1><label class="ix-field">Что откроется по QR-коду<select id="ix-to">'+(p?'<option value="invite">'+(p.r==='home'?'Главная страница для компании':'Обращение для компании')+'</option>':'')+'<option value="home">Все направления</option>'+roles(r)+'<option value="contact">Контакт в телефоне</option></select></label>'+a('#studio',p?'Изменить QR для компании':'Создать QR для компании','qr','ix-personal')+urlField()+'<p id="ix-explain"></p><div class="ix-themes" role="group" aria-label="Цвет визитки">'+colors.map((c,i)=>'<button type="button" style="--ic:'+c[0]+'" aria-label="'+c[4]+'" title="'+c[4]+'"></button>').join('')+'</div><div class="ix-actions">'+btn('save','Сохранить PNG','save','ix-main')+btn('share','Поделиться','share')+'</div><div class="ix-actions">'+btn('copy','Копировать ссылку','link')+btn('vcard','Сохранить контакт')+'</div>' +feedback()+'</div></div>');
  const canvas=id('art'),to=id('to');
@@ -5116,8 +5130,8 @@ function card(r,p,cv,edit){
  }
  if($('.ix-personal'))$('.ix-personal').onclick=()=>{
   const role=to.value==='home'?'home':keys.includes(to.value)?to.value:(p?.r||r||draft?.r||current());
-  const prev=p||draft;
-  draft={r:role,n:prev?.n||'',m:prev?.m||'',k:prev?.r===role?prev.k:role==='home'?'welcome':cases[first[role]][0]};
+  const prev=edit&&draft?draft:p||draft;
+  draft={r:role,n:prev?.n||'',m:prev?.m||'',custom:prev?.custom,text:prev?.text,k:prev?.r===role?prev.k:role==='home'?'welcome':cases[first[role]][0]};
  };
  to.value=target;
  let url='',file,actual='';
@@ -5766,10 +5780,10 @@ html:has(#qr-welcome[open]){overflow:hidden}
     </div>
     <button class="qw-close" type="button" aria-label="Пропустить приветствие" title="Пропустить приветствие"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button>`;
   const org=data[2].trim(), title=dialog.querySelector('h2');
-  title.textContent=org?'Здравствуйте,':'Здравствуйте!';
+  title.textContent=cvHello(data[3])+(org?',':'!');
   if(org){
    const line=document.createElement('span');
-   line.textContent='команда «'+org+'»!';
+   line.textContent='команда '+cvCompany(org)+'!';
    title.append(line);
    if(org.length>17)title.classList.add('qw-long');
   }
@@ -6103,6 +6117,10 @@ html:has(#rd dialog[open]){overflow:hidden}
 #is-hub .cv-quick a{min-height:38px;font-weight:600;color:white!important}
 #is-hub .cv-quick button{width:36px;height:36px;font-size:22px}
 #is-hub .cv-quick a:hover{text-decoration:underline!important}
+#is-plus #ix-writing[hidden],#is-plus #ix-editor[hidden]{display:none!important}
+#is-plus .cv-custom{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px;margin-top:12px}
+#is-plus input#ix-custom,#is-plus input#ix-welcome{width:20px;min-height:20px;height:20px;margin:0;padding:0;flex:none;cursor:pointer;accent-color:var(--blue)}
+#is-plus #ix-editor .ix-field{margin-top:8px}
 </style>
 <script>
 async function cvCode(token){
